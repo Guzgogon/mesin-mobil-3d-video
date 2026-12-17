@@ -124,7 +124,9 @@ Biasanya hasil pertama sudah jalan tapi ada cacat. Yang paling sering:
 Catatan: di preview FreeMilk, perekaman berjalan di browser; kalau browser di iPhone tidak mengizinkan unduhan langsung, tekan lama videonya → Simpan ke Foto, atau pakai Rekam Layar bawaan iPhone sambil pratinjau berjalan.
 
 ### Langkah 5 — Jadikan "skill" yang bisa dipakai ulang
-Seperti kata pembuatnya di kolom komentar: *"Github banyak free kak"*. Skill = satu folder berisi `SKILL.md` yang menjelaskan cara mengerjakan tugas tertentu. Contoh ada di `skill/SKILL.md` proyek ini — isinya semua spesifikasi di atas, jadi Anda bisa menggunakannya lagi untuk topik lain (gearbox, baterai, coaster) cukup dengan mengganti daftar komponen.
+Seperti kata pembuatnya di kolom komentar: *"Github banyak free kak"*. Skill = satu folder berisi `SKILL.md` yang menjelaskan cara mengerjakan tugas tertentu. Contoh ada di `skill/SKILL.md` proyek ini — itu **versi final** (cel-shaded) dan menggantikan prompt gaya lama di bawah. Anda bisa menggunakannya lagi untuk topik lain (gearbox, baterai, coaster) cukup dengan mengganti daftar komponen. Cara menyalinnya ke AI lain ada di `skill/CARA-MENYALIN.md`.
+
+Catatan: prompt di "Langkah 2" adalah brief **pertama** yang menghasilkan gaya lama (grid oranye, PBR metalik). Gaya final (latar ungu, toon 4 tingkat + outline, alas kayu, dial jam) tercapai lewat revisi bertahap — semua angkanya sudah dirangkum di `skill/SKILL.md`.
 
 ## 4. Resep rumus agar gerakannya benar
 
@@ -161,7 +163,8 @@ lift_buang  = 0.17 · window(cycle, 0.84, 0.34)
 | `index.html` | Halaman + kontrol + import map Three.js |
 | `main.js` | Scene 3D, timeline, overlay, perekaman |
 | `TUTORIAL.md` | Dokumen yang sedang Anda baca |
-| `skill/SKILL.md` | Skill siap pakai untuk membuat video sejenis |
+| `skill/SKILL.md` | Skill siap pakai **versi final** (cel-shaded, semua angka final) untuk membuat video sejenis |
+| `skill/CARA-MENYALIN.md` | Panduan menyalin skill ke AI Anda (Claude Code, Claude, ChatGPT, Gemini, dll.) |
 
 Cara mencoba: tekan **Run** di chat ini. Pratinjau berjalan 40 detik, lalu berhenti di layar hitam. Tekan **Ulangi** untuk memutar lagi.
 
