@@ -16,6 +16,8 @@ Video animasi 3D prosedural **"BUILD A CAR ENGINE FROM SCRATCH"** — 40 detik, 
 | `skill/SKILL.md` | **Resep final** untuk AI — semua angka agar hasilnya bisa diulang |
 | `skill/VARIAN.md` | Resep semua keluarga mesin: motor, mobil, 2-tak, diesel, Wankel, V/boxer/radial, listrik, jet, uap, roket, gearbox, baterai, dst. |
 | `skill/CARA-MENYALIN.md` | Cara menyalin skill ke AI Anda (Claude, ChatGPT, Gemini, dll.) |
+| `skill-kerja/SKILL.md` | Skill cara kerja AI: baca repo tuntas, kerjakan sampai selesai, verifikasi, belajar mandiri |
+| `skill-kerja/PELAJARAN.md` | Catatan pelajaran dari proyek ini; dibaca sebelum mulai, ditambah setelah selesai |
 
 ## Cara menjalankan
 

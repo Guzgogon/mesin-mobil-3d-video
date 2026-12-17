@@ -43,3 +43,13 @@ Skill memuat angka final, jadi AI yang mengikutinya akan mendekati hasil di proy
 3. **Minta AI mengecek dengan hook `window.__engine(n)`** di bagian 13, lalu bandingkan posisi dan tangkapan layar. Kalau ada part melayang atau menumpuk, tunjuk bagian 12 (jebakan) — perbaikannya sudah tertulis di sana.
 
 Setelah AI selesai menulis `index.html` + `main.js`, jalankan di browser (atau pratinjau FreeMilk) dan tekan **Rekam** untuk mendapatkan video. Kalau memakai server + Dockerfile, pastikan hosting-nya menjalankan server (cek `/healthz`), bukan hanya menyajikan file statis.
+
+
+## 8. Skill kedua — cara kerja AI (`skill-kerja/`)
+Ada dua skill di repo ini:
+| Folder | Isi | Untuk apa |
+|---|---|---|
+| `skill/` | `SKILL.md` + `VARIAN.md` | Resep video mesin 3D (isi) |
+| `skill-kerja/` | `SKILL.md` + `PELAJARAN.md` | Cara kerja AI: baca repo tuntas, kerjakan sampai selesai, verifikasi, belajar mandiri (cara) |
+
+Pasang keduanya dengan cara yang sama: untuk Claude Code taruh `skill-kerja/` di `.claude/skills/tuntas-baca-repo/` (harus berisi `SKILL.md` dan `PELAJARAN.md`), lalu sebut namanya: "pakai skill tuntas-baca-repo dan mesin-3d-prosedural". Untuk AI yang hanya punya kotak instruksi, tempel isi `skill-kerja/SKILL.md` ke system/custom instruction, sedangkan `skill-kerja/PELAJARAN.md` dilampirkan atau ditempel di chat pertama. `PELAJARAN.md` harus bisa ditulis AI Anda (di repo/catatan proyeknya) supaya pelajarannya bertambah tiap sesi.
