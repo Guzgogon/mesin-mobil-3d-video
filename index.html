@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Build a Car Engine From Scratch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #view { width: min(100vw, calc(100dvh * 9 / 16)); height: auto; aspect-ratio: 9 / 16; display: block; background: #06060b; }
+    #controls { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+      display: flex; flex-direction: row; gap: 8px; z-index: 5; }
+    #controls button { min-width: 62px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
+      background: rgba(16,16,22,.72); color: #fff; font-size: 12px; font-weight: 700; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    #controls button.rec { color: #ff5a4f; }
+    #controls button.rec.on { background: #c0262d; color: #fff; }
+    #status { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 6; font-size: 13px;
+      background: rgba(0,0,0,.75); padding: 6px 12px; border-radius: 999px; pointer-events: none; }
+    #status:empty { display: none; }
+    #result { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.85); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    #result[hidden] { display: none; }
+    #result .card { background: #15151c; border: 1px solid #333; border-radius: 16px; padding: 16px; width: min(420px, 100%); text-align: center; }
+    #result video { width: 100%; max-height: 60dvh; border-radius: 10px; background: #000; }
+    #result a, #result button { display: inline-block; margin: 12px 6px 0; padding: 10px 16px; border-radius: 10px; border: 0;
+      font-size: 15px; font-weight: 700; text-decoration: none; }
+    #result a { background: #ff8a3d; color: #111; }
+    #result a#openVideo { background: #3f78d8; color: #fff; }
+    #result button { background: #333; color: #fff; }
+    #result [hidden] { display: none; }
+    #result p { font-size: 13px; color: #aaa; margin: 12px 0 0; line-height: 1.4; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="stage"><canvas id="view"></canvas></div>
+  <div id="controls">
+    <button id="btnRestart" type="button">Ulangi</button>
+    <button id="btnPause" type="button">Jeda</button>
+    <button id="btnRec" class="rec" type="button">Rekam</button>
+  </div>
+  <div id="status">Memuat…</div>
+  <div id="result" hidden>
+    <div class="card">
+      <video id="resultVideo" controls playsinline></video>
+      <div>
+        <a id="dl" href="#" download="mesin-mobil.mp4">Unduh video</a>
+        <a id="openVideo" href="#" hidden>Buka di tab baru</a>
+        <button id="shareBtn" type="button" hidden>Bagikan / Simpan</button>
+        <button id="copyLink" type="button" hidden>Salin link</button>
+        <button id="closeResult" type="button">Tutup</button>
+      </div>
+      <p id="linkNote">Menyiapkan tautan unduh…</p>
+    </div>
+  </div>
+  <script>
+    window.addEventListener('error', function (e) {
+      document.getElementById('status').textContent = 'Error: ' + (e.message || 'gagal memuat');
+    });
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
