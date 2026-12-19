@@ -15,25 +15,32 @@
     #view { width: min(100vw, calc(100dvh * 9 / 16)); height: auto; aspect-ratio: 9 / 16;
       display: block; background: #06060b; }
     #controls { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom));
-      transform: translateX(-50%); display: flex; gap: 8px; z-index: 6; }
-    #controls button, #controls a { padding: 8px 13px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
-      background: rgba(14,14,20,.82); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none;
+      transform: translateX(-50%); display: flex; gap: 6px; z-index: 6; white-space: nowrap; }
+    #controls button, #controls a { padding: 8px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
+      background: rgba(14,14,20,.82); color: #fff; font-size: 11px; font-weight: 700; text-decoration: none;
       backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
     #controls button.rec { color: #ff8c69; }
     #controls button.rec.on { background: #b93627; color: #fff; }
-    #gayaBar { position: fixed; left: 0; right: 0; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 46px);
+    #gayaBar { position: fixed; left: 0; right: 0; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 44px);
       display: flex; gap: 6px; overflow-x: auto; padding: 6px 10px; z-index: 5;
       -webkit-overflow-scrolling: touch; scrollbar-width: none; }
     #gayaBar::-webkit-scrollbar { display: none; }
     #gayaBar button { flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
       border: 1px solid rgba(255,255,255,.22); background: rgba(10,10,16,.78); color: rgba(255,255,255,.82); }
     #gayaBar button.on { background: #ff9a3c; color: #1b1208; border-color: #ffd9a0; }
+    #compareBar { position: fixed; left: 50%; bottom: calc(max(10px, env(safe-area-inset-bottom)) + 84px);
+      transform: translateX(-50%); z-index: 6; display: flex; gap: 8px; align-items: center;
+      background: rgba(8,10,16,.88); border: 1px solid rgba(255,255,255,.22); border-radius: 12px;
+      padding: 6px 10px; font-size: 11px; font-weight: 700; }
+    #compareBar[hidden] { display: none; }
+    #compareBar select { background: #131722; color: #fff; border: 1px solid rgba(255,255,255,.25);
+      border-radius: 8px; padding: 4px 6px; font-size: 11px; max-width: 130px; }
     #status { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 7;
       font-size: 13px; background: rgba(0,0,0,.78); padding: 6px 12px; border-radius: 999px; pointer-events: none; }
     #status:empty { display: none; }
     #result { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.88); display: flex;
       align-items: center; justify-content: center; padding: 16px; }
-    #result[hidden], #result [hidden] { display: none; }
+    #result[hidden], #result [hidden], #codePanel[hidden] { display: none; }
     #result .card { background: #15151c; border: 1px solid #333; border-radius: 16px; padding: 16px;
       width: min(420px, 100%); text-align: center; }
     #result video { width: 100%; max-height: 60dvh; border-radius: 10px; background: #000; }
@@ -42,6 +49,17 @@
     #result a { background: #ff8a3d; color: #111; }
     #result button { background: #333; color: #fff; }
     #result p { font-size: 13px; color: #aaa; margin: 12px 0 0; line-height: 1.4; }
+    #codePanel { position: fixed; inset: 0; z-index: 11; background: rgba(0,0,0,.86); display: flex;
+      align-items: flex-end; justify-content: center; padding: 14px; }
+    #codePanel .sheet { width: min(560px, 100%); max-height: 82dvh; display: flex; flex-direction: column;
+      background: #0d1118; border: 1px solid #2a3342; border-radius: 16px 16px 12px 12px; overflow: hidden; }
+    #codePanel .head { display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+      border-bottom: 1px solid #2a3342; font-size: 13px; font-weight: 700; }
+    #codePanel .head span { flex: 1; }
+    #codePanel .head button { background: #26303e; color: #dfe8f4; border: 0; border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; font-weight: 700; }
+    #codePanel pre { margin: 0; padding: 14px; overflow: auto; font-family: "Space Mono", ui-monospace, monospace;
+      font-size: 12px; line-height: 1.55; color: #cfe8ff; white-space: pre; -webkit-overflow-scrolling: touch; }
   </style>
   <script type="importmap">
     {
@@ -55,12 +73,28 @@
 <body>
   <div id="stage"><canvas id="view"></canvas></div>
   <div id="gayaBar"></div>
+  <div id="compareBar" hidden>
+    <label>A <select id="selA"></select></label>
+    <label>B <select id="selB"></select></label>
+  </div>
   <div id="controls">
     <button id="btnRestart" type="button">Ulangi</button>
+    <button id="btnCompare" type="button">Bandingkan</button>
+    <button id="btnCode" type="button">Kode gaya</button>
     <button id="btnRec" class="rec" type="button">Rekam 5 dtk</button>
     <a href="./index.html">Mesin mobil</a>
   </div>
   <div id="status">Memuat…</div>
+  <div id="codePanel" hidden>
+    <div class="sheet">
+      <div class="head">
+        <span id="codeTitle">Kode gaya</span>
+        <button id="copyCode" type="button">Salin</button>
+        <button id="closeCode" type="button">Tutup</button>
+      </div>
+      <pre id="codeText"></pre>
+    </div>
+  </div>
   <div id="result" hidden>
     <div class="card">
       <video id="resultVideo" controls playsinline></video>
