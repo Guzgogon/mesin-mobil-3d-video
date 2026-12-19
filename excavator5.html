@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contoh 5 Detik — 40 Part, Label Acak</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #view { width: min(100vw, calc(100dvh * 9 / 16)); height: auto; aspect-ratio: 9 / 16;
+      display: block; background: #06060b; }
+    #controls { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom));
+      transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+    #controls button, #controls a { padding: 8px 11px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.22); background: rgba(16,16,22,.78); color: #fff;
+      font-size: 12px; font-weight: 700; text-decoration: none; }
+    #controls button.rec { color: #ff5a4f; }
+    #controls button.rec.on { background: #c0262d; color: #fff; }
+    #status { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 6;
+      font-size: 13px; background: rgba(0,0,0,.78); padding: 6px 12px; border-radius: 999px; pointer-events: none; }
+    #status:empty { display: none; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <div id="stage"><canvas id="view"></canvas></div>
+  <div id="controls">
+    <button id="btnRestart" type="button">Ulangi</button>
+    <button id="btnRec" class="rec" type="button">Rekam 5 dtk</button>
+    <a href="./excavator.html">Excavator 56 dtk</a>
+    <a href="./index.html">Mesin mobil</a>
+  </div>
+  <div id="status">Memuat…</div>
+  <script>
+    window.addEventListener('error', function (e) {
+      document.getElementById('status').textContent = 'Error: ' + (e.message || 'gagal memuat');
+    });
+  </script>
+  <script type="module" src="./excavator5.js"></script>
+</body>
+</html>

@@ -11,6 +11,8 @@ Video animasi 3D prosedural **"BUILD A CAR ENGINE FROM SCRATCH"** — 40 detik, 
 |---|---|
 | `index.html` | Kanvas + tombol Ulangi/Jeda/Rekam + kartu hasil |
 | `xray-2tak.html` + `xray-2tak.js` | Contoh kedua: mesin motor 2-tak gaya x-ray neon, 5 detik |
+| `excavator.html` + `excavator.js` | Video excavator 56 detik: 50+ part mesin, bodi muncul, mesin masuk, excavator bekerja |
+| `excavator5.html` + `excavator5.js` | Contoh 5 detik: 40 part dirakit cepat, label acak tidak menutupi part |
 | `main.js` | Scene, material toon, 13 komponen mesin, kinematika, overlay, perekaman |
 | `server.js` + `Dockerfile` | Opsional: simpan video di memori dan beri link unduh (butuh hosting yang menjalankan Node) |
 | `TUTORIAL.md` | Bedah video referensi + tutorial membuatnya |

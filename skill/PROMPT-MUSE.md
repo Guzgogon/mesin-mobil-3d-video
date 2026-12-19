@@ -16,7 +16,8 @@ https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/resep
 https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/DAFTAR-MESIN.md
 
 Buat video "cara kerja <NAMA MESIN>" — potret 9:16, 720×1280, 40 detik:
-- 0–17.6 dtk: rakit komponen satu per satu, minimal 18 langkah (aturan resep/10-part-tambahan.md)
+- 0–17.6 dtk: rakit komponen satu per satu, minimal 36 langkah (aturan resep/10-part-tambahan.md)
+- Kotak label komponen muncul di posisi acak (kiri/kanan/atas/bawah, bergantian) dan TIDAK menutupi part yang sedang dipasang
 - 17.6–20.5 dtk: ignition
 - 20.5–33 dtk: narasi cara kerja (langkah hisap/kompresi/bakar/buang atau siklus mesinnya)
 - 33–40 dtk: mesin hidup penuh + CTA + fade

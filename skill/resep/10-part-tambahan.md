@@ -1,6 +1,6 @@
 # Part Tambahan & Aturan Perakitan Padat
 
-Supaya babak perakitan tidak monoton, setiap mesin wajib dirakit dalam **18–32 langkah** (bukan 8–13). Caranya: part besar dipecah jadi sub-langkah (badan → baut → paking → selang → label), lalu tambahkan **part pengisi** khas bidangnya dari daftar di bawah.
+Supaya babak perakitan tidak monoton, setiap mesin wajib dirakit dalam **minimal 36 langkah** (disarankan 40–55). Caranya: part besar dipecah jadi sub-langkah (badan → baut → paking → selang → label), lalu tambahkan **part pengisi** khas bidangnya dari daftar di bawah.
 
 ## Aturan (berlaku untuk semua mesin di resep/)
 
@@ -9,7 +9,7 @@ Supaya babak perakitan tidak monoton, setiap mesin wajib dirakit dalam **18–32
 3. **Part kecil masuk berkelompok**: 4 baut ditaruh pada 4 waktu berurutan (`t, t+0.05, t+0.1, t+0.15`) supaya terlihat seperti dikencangkan satu per satu.
 4. **Setiap kelompok punya `STEPS` sendiri** (label + sub), walau hanya 3 kata. Ini yang membuat video terasa "penuh".
 5. **Part pengisi tidak boleh mengubah kinematika**: ia hanya `reg()` biasa (tidak driven) atau anak dari grup yang sudah ada.
-6. **Maksimal 32 langkah**; kalau lebih, gabungkan part sejenis jadi satu langkah.
+6. **Minimal 36 langkah, maksimal 56 langkah**; kalau lebih, gabungkan part sejenis jadi satu langkah.
 7. Teks sub jujur dan singkat (≤ 70 huruf), menjelaskan fungsi part, bukan mengarang angka performa.
 
 Rumus waktu cepat:

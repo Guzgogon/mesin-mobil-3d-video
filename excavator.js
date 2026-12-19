@@ -150,10 +150,10 @@ function sph(r, mat, parent, x = 0, y = 0, z = 0, edge = LINE) {
 /* ---------- latar ---------- */
 const floor = mesh(new THREE.PlaneGeometry(240, 240), toon(C.floor), scene, false, true);
 floor.rotation.x = -Math.PI / 2;
-floor.position.y = 0;
+floor.position.y = -0.28;
 
 const grid = new THREE.GridHelper(180, 90, 0x7a63b8, 0x3b2d64);
-grid.position.y = 0.004;
+grid.position.y = -0.27;
 grid.material.transparent = true;
 grid.material.opacity = 0.45;
 grid.material.depthWrite = false;
@@ -546,6 +546,83 @@ const charge = [];
   // papan nama mesin
   const plate = box(1.0, 0.28, 0.04, M.gold, engineRoot, 1.0, -0.02, 1.27);
   reg(plate, 16.2, [0, 2.2, 0]);
+
+  /* --- gelombang 2: 20 part tambahan supaya > 50 langkah --- */
+  // pompa oli
+  const oilPump = box(0.5, 0.34, 0.45, M.steelD, engineRoot, 0.72, 1.0, 0);
+  reg(oilPump, 3.6, [0, 2.6, 0]);
+  // peredam getaran engkol (depan)
+  const damper = cylX(0.46, 0.16, M.dark, engineRoot, -1.98, CRANK_Y, 0, 26);
+  reg(damper, 4.8, [2.2, 0, 0]);
+  // ring piston (3)
+  for (let i = 0; i < 3; i++) {
+    const ring = mesh(new THREE.TorusGeometry(0.45, 0.026, 6, 26), M.goldD, engineRoot);
+    ring.position.set(0, CRANK_Y + 0.95 + i * 0.1, 0);
+    ring.rotation.x = Math.PI / 2;
+    reg(ring, 6.5 + i * 0.06, [0, 2.4, 0]);
+  }
+  // seal klep (2)
+  for (const z of [-0.32, 0.32]) {
+    const vs = cylY(0.09, 0.1, M.steelL, engineRoot, 0.12, 3.44, z, 12);
+    reg(vs, 8.95, [0, 2.4, 0]);
+  }
+  // rocker arm (2)
+  for (const z of [-0.32, 0.32]) {
+    const ra = box(0.34, 0.1, 0.12, M.goldD, engineRoot, 0.12, 3.52, z);
+    reg(ra, 9.8, [0, 2.6, 0]);
+  }
+  // pelat dorong cam
+  const camPlate = box(0.1, 0.42, 0.42, M.steelD, engineRoot, 1.28, CAM_Y, 0);
+  reg(camPlate, 10.5, [0, 2.6, 0]);
+  // seal engkol depan
+  const crankSeal = cylX(0.3, 0.08, M.dark, engineRoot, -1.62, CRANK_Y, 0, 24);
+  reg(crankSeal, 11.3, [2.0, 0, 0]);
+  // pemandu rantai
+  const guide = box(0.12, 1.5, 0.16, M.steelD, engineRoot, SPR_X - 0.42, 2.7, 0);
+  guide.rotation.z = 0.05;
+  reg(guide, 11.8, [2.0, 0, 0]);
+  // saklar tekanan oli
+  const oilSw = cylX(0.09, 0.22, M.gold, engineRoot, 1.05, 1.5, -0.38, 12);
+  reg(oilSw, 13.0, [0, 2.4, 0]);
+  // sensor suhu
+  const tempSw = cylX(0.08, 0.25, M.goldD, engineRoot, 1.05, 2.25, 0.36, 12);
+  reg(tempSw, 13.3, [0, 2.4, 0]);
+  // saringan bahan bakar
+  const fuelFilt = cylY(0.16, 0.36, M.steelD, engineRoot, 1.55, 1.7, -0.55, 14);
+  reg(fuelFilt, 13.5, [0, 2.6, 0]);
+  // selang bahan bakar
+  const fuelLine = box(0.94, 0.04, 0.04, M.dark, engineRoot, 1.05, 1.7, -0.55);
+  reg(fuelLine, 14.0, [0, 2.4, 0]);
+  // kabel gas
+  const throttle = box(0.06, 0.9, 0.06, M.dark, engineRoot, 1.2, 2.1, -0.7);
+  throttle.rotation.z = -0.12;
+  reg(throttle, 14.2, [0, 2.6, 0]);
+  // paking buang
+  const exGasket = box(0.08, 0.44, 0.44, M.goldD, engineRoot, 0.02, 2.9, 0.66);
+  reg(exGasket, 14.6, [0, 2.4, 0]);
+  // solenoid starter
+  const solenoid = cylX(0.12, 0.34, M.gold, engineRoot, -1.45, 1.35, -0.5, 14);
+  reg(solenoid, 15.2, [0, 2.6, 0]);
+  // kabel baterai
+  const battCable = box(0.06, 0.06, 1.3, M.red, engineRoot, 1.55, 0.88, 0.35);
+  reg(battCable, 15.6, [0, 2.4, 0]);
+  // kabel massa
+  const ground = box(0.5, 0.04, 0.05, M.dark, engineRoot, 1.4, 0.95, 1.15);
+  reg(ground, 16.0, [0, 2.4, 0]);
+  // termostat
+  const thermo = cylX(0.16, 0.28, M.gold, engineRoot, -0.35, 3.15, -0.62, 14);
+  reg(thermo, 16.4, [0, 2.6, 0]);
+  // pompa air
+  const waterPump = cylX(0.24, 0.34, M.steel, engineRoot, -1.55, 2.3, -0.72, 18);
+  reg(waterPump, 16.6, [0, 2.4, 0]);
+  // selang radiator
+  const hose = box(0.07, 0.5, 0.07, M.blue, engineRoot, -1.55, 2.75, -0.72);
+  reg(hose, 16.8, [0, 2.6, 0]);
+  // radiator + kipas
+  const rad = box(0.16, 1.1, 0.9, M.steelD, engineRoot, -2.75, 2.1, -0.3);
+  reg(rad, 17.0, [0, 2.4, 0]);
+  const fan = cylX(0.3, 0.1, M.dark, engineRoot, -2.62, 2.1, -0.3, 20);
+  reg(fan, 17.15, [0, 2.4, 0]);
 }
 
 /* ============================================================
@@ -1055,9 +1132,12 @@ const STEPS = [
   { t: 2.2, label: 'CRANKSHAFT', sub: 'Poros engkol mengubah gerak naik-turun piston jadi putaran.' },
   { t: 2.9, label: 'FLYWHEEL NUT', sub: 'Mur besar mengunci flywheel ke ujung engkol.' },
   { t: 3.2, label: 'MAIN BEARINGS', sub: 'Bantalan utama memegang engkol supaya putarannya stabil.' },
+  { t: 3.6, label: 'OIL PUMP', sub: 'Pompa oli mengirim pelumas ke seluruh mesin.' },
   { t: 4.2, label: 'CONNECTING ROD', sub: 'Batang piston menyambung engkol ke piston.' },
+  { t: 4.8, label: 'CRANK DAMPER', sub: 'Peredam getaran meredam puntiran poros engkol.' },
   { t: 5.8, label: 'PISTON', sub: 'Piston naik-turun di dalam silinder.' },
   { t: 6.2, label: 'PISTON PIN', sub: 'Pin mengikat piston ke batang piston.' },
+  { t: 6.5, label: 'PISTON RINGS', sub: 'Tiga ring mengunci kompresi dan pelumasan.' },
   { t: 6.8, label: 'OIL PAN', sub: 'Bak oli menampung pelumas di bawah mesin.' },
   { t: 7.0, label: 'DIPSTICK', sub: 'Tongkat ukur untuk memeriksa tinggi oli.' },
   { t: 7.2, label: 'OIL FILTER', sub: 'Filter oli menyaring kotoran sebelum oli beredar.' },
@@ -1065,23 +1145,42 @@ const STEPS = [
   { t: 7.8, label: 'BLOCK BOLTS', sub: 'Baut blok mengencangkan silinder ke bak engkol.' },
   { t: 8.4, label: 'HEAD GASKET', sub: 'Paking kepala silinder merapatkan ruang bakar.' },
   { t: 8.8, label: 'CYLINDER HEAD', sub: 'Kepala silinder menutup ruang bakar dari atas.' },
+  { t: 8.95, label: 'VALVE SEALS', sub: 'Seal klep mencegah oli bocor ke ruang bakar.' },
   { t: 9.05, label: 'HEAD BOLTS', sub: 'Baut kepala mengunci silinder dengan torsi tinggi.' },
   { t: 9.4, label: 'VALVES & SPRINGS', sub: 'Klep mengatur kapan gas boleh lewat. Pegas mengembalikannya.' },
+  { t: 9.8, label: 'ROCKER ARMS', sub: 'Rocker meneruskan tekanan cam ke batang klep.' },
   { t: 10.2, label: 'CAMSHAFT', sub: 'Camshaft menekan klep sesuai urutan, setengah putaran engkol.' },
+  { t: 10.5, label: 'CAM THRUST PLATE', sub: 'Pelat penahan menjaga camshaft tidak bergeser maju-mundur.' },
   { t: 10.8, label: 'VALVE COVER', sub: 'Tutup katup melindungi camshaft dan klep.' },
   { t: 11.2, label: 'CRANK PULLEY', sub: 'Pulley engkol menjadi penggerak sabuk aksesori.' },
+  { t: 11.3, label: 'CRANK SEAL', sub: 'Seal mencegah oli merembes keluar dari ujung engkol.' },
   { t: 11.6, label: 'TIMING CHAIN', sub: 'Rantai mengikat engkol dan camshaft supaya klep tepat waktu.' },
+  { t: 11.8, label: 'CHAIN GUIDE', sub: 'Pemandu menjaga rantai tetap lurus dan tegang.' },
   { t: 12.0, label: 'TIMING COVER', sub: 'Tutup rantai menjaga timing tetap kering dan bersih.' },
   { t: 12.4, label: 'ALTERNATOR', sub: 'Alternator mengisi baterai saat mesin berputar.' },
   { t: 12.6, label: 'SPARK PLUG', sub: 'Busi menyulut campuran di akhir langkah kompresi.' },
   { t: 12.8, label: 'DRIVE BELT', sub: 'Sabuk menghubungkan pulley engkol ke alternator.' },
+  { t: 13.0, label: 'OIL SWITCH', sub: 'Saklar tekanan mematikan lampu oli saat tekanan cukup.' },
+  { t: 13.3, label: 'COOLANT SENSOR', sub: 'Sensor suhu melaporkan panas pendingin ke panel.' },
+  { t: 13.5, label: 'FUEL FILTER', sub: 'Saringan bahan bakar menahan kotoran sebelum masuk silinder.' },
   { t: 13.8, label: 'INTAKE PIPE', sub: 'Pipa biru mengantar campuran udara-bensin ke silinder.' },
+  { t: 14.0, label: 'FUEL LINE', sub: 'Selang bahan bakar menyalurkan bensin dari tangki.' },
+  { t: 14.2, label: 'THROTTLE CABLE', sub: 'Kabel gas mengatur bukaan bahan bakar.' },
   { t: 14.4, label: 'EXHAUST PIPE', sub: 'Pipa oranye membuang gas sisa pembakaran.' },
+  { t: 14.6, label: 'EXHAUST GASKET', sub: 'Paking buang merapatkan sambungan pipa panas.' },
   { t: 14.8, label: 'SENSOR', sub: 'Sensor membaca suhu dan tekanan mesin.' },
   { t: 15.0, label: 'STARTER', sub: 'Starter memutar engkol pertama kali saat kunci dinyalakan.' },
+  { t: 15.2, label: 'STARTER SOLENOID', sub: 'Solenoid mendorong gear starter ke flywheel.' },
   { t: 15.4, label: 'AIR FILTER', sub: 'Saringan udara menyaring debu sebelum masuk mesin.' },
+  { t: 15.6, label: 'BATTERY CABLE', sub: 'Kabel baterai mengalirkan arus besar ke starter.' },
   { t: 15.8, label: 'BATTERY', sub: 'Baterai menyimpan listrik untuk starter dan busi.' },
+  { t: 16.0, label: 'GROUND STRAP', sub: 'Kabel massa menutup rangkaian listrik ke rangka.' },
   { t: 16.2, label: 'NAMEPLATE', sub: 'Papan nama menandai mesin ini sudah selesai dirakit.' },
+  { t: 16.4, label: 'THERMOSTAT', sub: 'Termostat membuka aliran pendingin saat mesin panas.' },
+  { t: 16.6, label: 'WATER PUMP', sub: 'Pompa air memutar pendingin mengelilingi mesin.' },
+  { t: 16.8, label: 'COOLANT HOSE', sub: 'Selang pendingin menghubungkan mesin ke radiator.' },
+  { t: 17.0, label: 'RADIATOR', sub: 'Radiator melepas panas pendingin ke udara.' },
+  { t: 17.15, label: 'RADIATOR FAN', sub: 'Kipas menarik udara melewati radiator.' },
 ];
 
 const STROKES = [
@@ -1173,8 +1272,9 @@ function drawTitle() {
   ctx.restore();
 }
 
-function drawLabel(text, alpha) {
-  /* label komponen: kotak acak, tidak menutupi part yang sedang dipasang */
+function drawLabel(text, alpha, idx = 0) {
+  /* kotak label acak: pilih salah satu sisi di luar area mesin, terhindar dari
+     part yang sedang terpasang, tetap di dalam layar */
   if (alpha <= 0) return;
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -1184,21 +1284,55 @@ function drawLabel(text, alpha) {
   const bw = tw + padX * 2;
   const bh = 44;
 
-  // ambil posisi anchor (pusat mesin) lalu cari titik proyeksi
-  const anchor = new THREE.Vector3(0, 2.0, 0);
-  tmpV.copy(anchor).project(camera);
-  const px = (tmpV.x * 0.5 + 0.5) * W;
-  const py = (-tmpV.y * 0.5 + 0.5) * H;
+  /* proyeksikan kotak pembatas mesin (x ±2.9, y 0..4.4, z ±1.5) ke layar */
+  let minX = W, maxX = 0, minY = H, maxY = 0;
+  for (const x of [-2.9, 2.9]) for (const y of [-0.4, 4.6]) for (const z of [-1.5, 1.5]) {
+    tmpV.set(x, y, z).project(camera);
+    const sx = (tmpV.x * 0.5 + 0.5) * W;
+    const sy = (-tmpV.y * 0.5 + 0.5) * H;
+    if (sx < minX) minX = sx;
+    if (sx > maxX) maxX = sx;
+    if (sy < minY) minY = sy;
+    if (sy > maxY) maxY = sy;
+  }
 
-  // pilih sisi secara acak tapi tidak terlalu dekat dengan part
-  const side = Math.sin(t * 3 + text.length) > 0 ? 1 : -1;
-  const rnd = Math.abs(Math.sin(t * 7.3 + text.length * 1.7));
-  let bx = px + side * (90 + rnd * 70);
-  let by = py - 70 - rnd * 50;
+  const topLimit = t < 4.4 ? 360 : 170;
+  const bottomLimit = H - 320;
+  const cands = [
+    { x: minX - bw - 14, y: minY + 20 },              // kiri atas
+    { x: maxX + 14, y: minY + 20 },                   // kanan atas
+    { x: minX - bw - 14, y: maxY - 70 },              // kiri bawah
+    { x: maxX + 14, y: maxY - 70 },                   // kanan bawah
+    { x: (minX + maxX) / 2 - bw / 2, y: minY - bh - 18 }, // atas
+    { x: (minX + maxX) / 2 - bw / 2, y: maxY + 18 },  // bawah
+  ];
+  /* buang kandidat yang keluar layar */
+  const valid = cands.filter((c) => c.x >= 16 && c.x + bw <= W - 16 && c.y >= topLimit && c.y + bh <= bottomLimit);
+  /* acak deterministik per langkah (supaya tidak melompat tiap frame) */
+  const h = Math.abs(Math.sin((idx + 1) * 12.9898 + 4.1414));
+  let pick;
+  if (valid.length) {
+    pick = valid[Math.floor(h * valid.length) % valid.length];
+  } else {
+    /* kalau mesin terlalu besar: taruh di tepi layar */
+    const leftSide = h < 0.5;
+    pick = {
+      x: leftSide ? 16 : W - bw - 16,
+      y: Math.max(topLimit, Math.min(bottomLimit - bh, minY + (maxY - minY) * h)),
+    };
+  }
+  const bx = Math.max(16, Math.min(W - 16 - bw, pick.x));
+  const by = Math.max(topLimit, Math.min(bottomLimit - bh, pick.y));
 
-  // jaga agar tetap di layar dan tidak menabrak tepi
-  bx = Math.max(18, Math.min(W - 18 - bw, bx));
-  by = Math.max(100, Math.min(H - 120 - bh, by));
+  /* garis penunjuk tipis dari kotak ke area mesin */
+  const ax = Math.max(minX, Math.min(maxX, bx + bw / 2));
+  const ay = Math.max(minY, Math.min(maxY, by + bh / 2));
+  ctx.strokeStyle = 'rgba(224,160,64,0.7)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(bx + (bx < ax ? bw : 0), by + bh / 2);
+  ctx.lineTo(ax, ay);
+  ctx.stroke();
 
   ctx.fillStyle = '#0d0a1c';
   ctx.fillRect(bx, by, bw, bh);
@@ -1339,7 +1473,7 @@ function drawOverlay() {
     const next = i + 1 < STEPS.length ? STEPS[i + 1].t : BUILD_END;
     if (t < s.t || t >= next + 0.3) continue;
     const a = Math.min(1, (t - s.t) / 0.3) * Math.min(1, Math.max(0, (next - t) / 0.3));
-    drawLabel(s.label, a);
+    drawLabel(s.label, a, i);
     drawSubtitle(s.sub, a);
   }
 
