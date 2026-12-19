@@ -14,9 +14,10 @@
     #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
     #view { width: min(100vw, calc(100dvh * 9 / 16)); height: auto; aspect-ratio: 9 / 16; display: block; background: #06060b; }
     #controls { position: fixed; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%);
-      display: flex; flex-direction: row; gap: 8px; z-index: 5; }
-    #controls button { min-width: 62px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
-      background: rgba(16,16,22,.72); color: #fff; font-size: 12px; font-weight: 700; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+      display: flex; flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; z-index: 5; max-width: 96vw; }
+    #controls button, #controls a { min-width: 62px; padding: 8px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
+      background: rgba(16,16,22,.72); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+    #controls a { color: #73ebff; border-color: rgba(87,231,255,.4); }
     #controls button.rec { color: #ff5a4f; }
     #controls button.rec.on { background: #c0262d; color: #fff; }
     #status { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 6; font-size: 13px;
@@ -49,6 +50,7 @@
     <button id="btnRestart" type="button">Ulangi</button>
     <button id="btnPause" type="button">Jeda</button>
     <button id="btnRec" class="rec" type="button">Rekam</button>
+    <a href="./xray-2tak.html">2-tak X-ray · 5 dtk</a>
   </div>
   <div id="status">Memuat…</div>
   <div id="result" hidden>
