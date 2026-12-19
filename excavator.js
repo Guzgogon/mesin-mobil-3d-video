@@ -338,7 +338,6 @@ function makeSprocket(radius, teeth, mat) {
   return g;
 }
 /* Timing chain: loop 2 sprocket (cam atas, crank bawah). */
-const SPR_X = 2.35;
 const camSprocket = makeSprocket(0.6, 24, M.gold);
 camSprocket.position.set(SPR_X, CAM_Y, 0);
 reg(camSprocket, 11.6, [2.4, 0, 0], true);
@@ -508,11 +507,11 @@ for (const z of [-1.0, 1.0]) {
   bodyRoot.add(tr);
   tracks.push(tr);
 }
-const frame = new THREE.Group();
-frame.position.set(-0.2, 0.72, 0);
-box(2.4, 0.35, 1.6, M.steel, frame, 0, 0, 0);
-regBody(frame, 30.4, [0, 2.2, 0]);
-bodyRoot.add(frame);
+const chassis = new THREE.Group();
+chassis.position.set(-0.2, 0.72, 0);
+box(2.4, 0.35, 1.6, M.steel, chassis, 0, 0, 0);
+regBody(chassis, 30.4, [0, 2.2, 0]);
+bodyRoot.add(chassis);
 
 const slew = cylY(0.85, 0.2, M.gold, bodyRoot, -0.2, 0.95, 0, 32);
 regBody(slew, 30.7, [0, 2.2, 0]);
