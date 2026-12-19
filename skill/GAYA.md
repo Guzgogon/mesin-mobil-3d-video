@@ -2,6 +2,8 @@
 
 File ini berisi **15 gaya visual** yang bisa dipilih AI Anda saat membuat video. Setiap gaya punya deskripsi singkat + perubahan kode utama yang perlu dilakukan (material, background, lighting, overlay, kamera).
 
+**Angka konkret untuk tiap gaya ada di [resep/09-gaya-parameter.md](resep/09-gaya-parameter.md)** — warna hex, opacity, ukuran garis, cahaya, dan overlay siap salin.
+
 Gunakan bersama `SKILL.md` + `VARIAN.md`. Ganti bagian material, scene.background, dan overlay sesuai gaya yang dipilih.
 
 ---

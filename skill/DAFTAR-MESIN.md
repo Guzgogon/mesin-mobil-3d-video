@@ -2,6 +2,8 @@
 
 File ini melengkapi [VARIAN.md](VARIAN.md) dan [GAYA.md](GAYA.md). Isinya katalog mesin per bidang: **nama mesin → bagian yang perlu digambar → gerakan kuncinya**. Semua bisa dikerjakan dengan resep [SKILL.md](SKILL.md) (kanvas + toon + overlay + rekam); angka kinematika piston memakai rumus di VARIAN bagian 2–3, sedangkan mesin non-piston memakai satu variabel sudut `theta` yang diputar terus.
 
+**Angka konkret (ukuran, posisi, gerakan) untuk semua mesin di daftar ini ada di folder [resep/](resep/00-KERANGKA.md)** — satu file per bidang, plus parameter tiap gaya visual di [resep/09-gaya-parameter.md](resep/09-gaya-parameter.md).
+
 Cara pakai di prompt AI Anda:
 
 ```
