@@ -1174,7 +1174,7 @@ function drawTitle() {
 }
 
 function drawLabel(text, alpha) {
-  /* label komponen: kotak di kiri-atas area mesin */
+  /* label komponen: kotak acak, tidak menutupi part yang sedang dipasang */
   if (alpha <= 0) return;
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -1183,8 +1183,23 @@ function drawLabel(text, alpha) {
   const padX = 14;
   const bw = tw + padX * 2;
   const bh = 44;
-  const bx = W / 2 - bw / 2;
-  const by = t < 4.4 ? 430 : 190;
+
+  // ambil posisi anchor (pusat mesin) lalu cari titik proyeksi
+  const anchor = new THREE.Vector3(0, 2.0, 0);
+  tmpV.copy(anchor).project(camera);
+  const px = (tmpV.x * 0.5 + 0.5) * W;
+  const py = (-tmpV.y * 0.5 + 0.5) * H;
+
+  // pilih sisi secara acak tapi tidak terlalu dekat dengan part
+  const side = Math.sin(t * 3 + text.length) > 0 ? 1 : -1;
+  const rnd = Math.abs(Math.sin(t * 7.3 + text.length * 1.7));
+  let bx = px + side * (90 + rnd * 70);
+  let by = py - 70 - rnd * 50;
+
+  // jaga agar tetap di layar dan tidak menabrak tepi
+  bx = Math.max(18, Math.min(W - 18 - bw, bx));
+  by = Math.max(100, Math.min(H - 120 - bh, by));
+
   ctx.fillStyle = '#0d0a1c';
   ctx.fillRect(bx, by, bw, bh);
   ctx.strokeStyle = '#e0a040';
@@ -1193,6 +1208,7 @@ function drawLabel(text, alpha) {
   ctx.strokeStyle = 'rgba(90,74,122,0.85)';
   ctx.lineWidth = 1.5;
   ctx.strokeRect(bx + 5, by + 5, bw - 10, bh - 10);
+
   ctx.fillStyle = '#fff6e8';
   ctx.textBaseline = 'middle';
   ctx.fillText(text, bx + padX, by + bh / 2 + 1);
