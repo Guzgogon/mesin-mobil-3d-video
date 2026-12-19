@@ -95,6 +95,8 @@ const M = {
   glass: toon(0x9fd8f0, { transparent: true, opacity: 0.42, depthWrite: false }),
   block: toon(C.steel, { transparent: true, opacity: 0.28, depthWrite: false }),
   head: toon(C.steelL, { transparent: true, opacity: 0.34, depthWrite: false }),
+  lamp: toon(0xfff2c0),
+  lampHi: toon(0xffe8a0),
 };
 const LINE = new THREE.LineBasicMaterial({ color: C.line });
 const LINE_HI = new THREE.LineBasicMaterial({ color: 0xbcd2ff, transparent: true, opacity: 0.55 });
@@ -134,6 +136,12 @@ function cylZ(r, len, mat, parent, x = 0, y = 0, z = 0, seg = 24, edge = LINE) {
   const g = new THREE.CylinderGeometry(r, r, len, seg);
   g.rotateX(Math.PI / 2);
   const m = mesh(g, mat, parent);
+  if (edge) outline(m, edge, 30);
+  m.position.set(x, y, z);
+  return m;
+}
+function sph(r, mat, parent, x = 0, y = 0, z = 0, edge = LINE) {
+  const m = mesh(new THREE.SphereGeometry(r, 18, 14), mat, parent);
   if (edge) outline(m, edge, 30);
   m.position.set(x, y, z);
   return m;
@@ -491,84 +499,191 @@ function regBody(obj, start, from = [0, 1.6, 0]) {
   return obj;
 }
 
-/* track */
+/* ---------- track & undercarriage ---------- */
 const tracks = [];
 for (const z of [-1.0, 1.0]) {
   const tr = new THREE.Group();
   tr.position.set(0, 0.25, z);
-  box(3.4, 0.5, 0.7, M.dark, tr, 0, 0, 0);
-  for (const x of [-1.45, 1.45]) {
-    const wheel = cylZ(0.32, 0.72, M.steelD, tr, x, -0.02, 0, 20);
+  // tapak: 2 alas miring + 2 busur ujung (belt bentuk oval)
+  box(3.2, 0.12, 0.78, M.dark, tr, 0, 0.2, 0);
+  box(3.2, 0.12, 0.78, M.dark, tr, 0, -0.2, 0);
+  for (const x of [-1.6, 1.6]) cylZ(0.3, 0.78, M.dark, tr, x, 0, 0, 20);
+  // link track (18 blok kecil) mengelilingi oval
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * Math.PI * 2;
+    const t = box(0.22, 0.1, 0.82, M.steelD, tr, Math.cos(a) * 1.75, Math.sin(a) * 0.26, 0);
+    t.rotation.z = a;
+    t.castShadow = false;
   }
-  for (let i = 0; i < 6; i++) {
-    const roller = cylZ(0.14, 0.68, M.steel, tr, -1.0 + i * 0.4, -0.18, 0, 12);
-  }
+  // gear penggerak & idler
+  const drive = cylZ(0.34, 0.6, M.steel, tr, -1.65, 0, 0, 22);
+  const idler = cylZ(0.28, 0.6, M.steelD, tr, 1.65, 0, 0, 22);
+  cylZ(0.12, 0.72, M.goldD, tr, -1.65, 0, 0, 12);
+  cylZ(0.12, 0.72, M.goldD, tr, 1.65, 0, 0, 12);
+  // roller bawah
+  for (let i = 0; i < 5; i++) cylZ(0.13, 0.7, M.steel, tr, -1.2 + i * 0.6, -0.2, 0, 12);
   regBody(tr, 30.1, [0, 2.0, 0]);
   bodyRoot.add(tr);
-  tracks.push(tr);
+  tracks.push({ tr, drive, idler });
 }
+
 const chassis = new THREE.Group();
 chassis.position.set(-0.2, 0.72, 0);
-box(2.4, 0.35, 1.6, M.steel, chassis, 0, 0, 0);
+box(2.3, 0.32, 1.5, M.steel, chassis, 0, 0, 0);
+box(1.9, 0.12, 1.7, M.steelD, chassis, 0, 0.2, 0);
 regBody(chassis, 30.4, [0, 2.2, 0]);
 bodyRoot.add(chassis);
 
-const slew = cylY(0.85, 0.2, M.gold, bodyRoot, -0.2, 0.95, 0, 32);
+const slew = new THREE.Group();
+slew.position.set(-0.2, 0.95, 0);
+cylY(0.82, 0.18, M.goldD, slew, 0, 0, 0, 36);
+const slewTop = cylY(0.86, 0.06, M.steelD, slew, 0, 0.12, 0, 36);
+for (let i = 0; i < 12; i++) {
+  const a = (i / 12) * Math.PI * 2;
+  box(0.16, 0.1, 0.12, M.gold, slew, Math.cos(a) * 0.76, 0.08, Math.sin(a) * 0.76);
+}
 regBody(slew, 30.7, [0, 2.2, 0]);
+bodyRoot.add(slew);
 
 /* rumah + kabin + counterweight */
-const houseMesh = box(2.2, 1.0, 1.5, M.gold, house, 0, 0, 0);
+const houseMesh = new THREE.Group();
+house.add(houseMesh);
+// badan rumah: bentuk miring di depan (bukan kotak polos)
+box(2.1, 0.82, 1.5, M.gold, houseMesh, -0.05, -0.06, 0);
+box(1.65, 0.3, 1.42, M.goldD, houseMesh, 0.12, 0.44, 0);
+box(0.6, 0.2, 1.46, M.gold, houseMesh, 0.85, 0.36, 0).rotation.z = -0.35;
+// dek atas + tangga samping
+box(1.2, 0.07, 0.5, M.steelD, houseMesh, -0.35, 0.5, 0.45);
+box(0.5, 0.05, 0.18, M.steel, houseMesh, -0.1, 0.3, 0.72).rotation.z = 0.25;
+// rel pengaman di dek
+for (const z of [0.28, 0.62]) {
+  box(1.1, 0.04, 0.04, M.steelL, houseMesh, -0.35, 0.86, z);
+}
+for (const x of [-0.86, 0.16]) {
+  box(0.04, 0.36, 0.04, M.steelL, houseMesh, x, 0.68, 0.45);
+}
 regBody(houseMesh, 31.0, [0, 2.0, 0]);
 
-const cab = box(1.0, 0.95, 0.9, M.blue, house, -0.8, 0.3, 0.45);
-const glass = box(0.86, 0.5, 0.84, M.glass, house, -0.8, 0.38, 0.47);
+/* kabin: bentuk miring + kaca depan & samping */
+const cab = new THREE.Group();
+house.add(cab);
+const cabBody = box(0.92, 0.9, 0.86, M.blue, cab, -0.72, 0.32, 0.42);
+cabBody.rotation.z = -0.04;
+const cabRoof = box(1.0, 0.1, 0.92, M.blue, cab, -0.74, 0.8, 0.42);
+// kaca depan (miring), samping, atas
+box(0.08, 0.62, 0.74, M.glass, cab, -0.2, 0.45, 0.42).rotation.z = -0.22;
+box(0.62, 0.45, 0.06, M.glass, cab, -0.68, 0.5, 0.86);
+box(0.06, 0.5, 0.66, M.glass, cab, -1.15, 0.42, 0.42);
+box(0.5, 0.05, 0.6, M.glass, cab, -0.68, 0.83, 0.42);
+// pintu & pegangan
+box(0.06, 0.66, 0.5, M.blue, cab, -1.17, 0.36, 0.42);
+box(0.04, 0.3, 0.06, M.steelL, cab, -1.2, 0.45, 0.18);
+// spion
+box(0.04, 0.3, 0.04, M.steelD, cab, -0.22, 0.6, 0.9);
+box(0.16, 0.2, 0.04, M.steelD, cab, -0.22, 0.78, 0.94);
 regBody(cab, 31.3, [0, 2.0, 0]);
-regBody(glass, 31.3, [0, 2.0, 0]);
-house.add(cab, glass);
 
-const cw = box(0.8, 1.0, 1.4, M.woodDeep, house, -1.45, -0.02, 0);
-regBody(cw, 31.6, [0, 2.0, 0]);
+const cw = new THREE.Group();
 house.add(cw);
+box(0.72, 0.95, 1.46, M.woodDeep, cw, -1.42, -0.05, 0);
+box(0.78, 0.16, 1.5, M.dark, cw, -1.42, 0.46, 0);
+box(0.2, 0.7, 0.1, M.red, cw, -1.78, -0.05, 0.5);
+box(0.2, 0.7, 0.1, M.red, cw, -1.78, -0.05, -0.5);
+regBody(cw, 31.6, [0, 2.0, 0]);
+
+/* lampu kerja & knalpot */
+const lamps = new THREE.Group();
+house.add(lamps);
+sph(0.07, M.lamp, lamps, 0.35, 0.55, 0.7);
+sph(0.07, M.lamp, lamps, 0.35, 0.55, -0.7);
+sph(0.09, M.lampHi, lamps, 0.98, 0.62, 0.45);
+cylY(0.06, 0.5, M.steelD, lamps, -1.05, 0.7, -0.45, 10);
+box(0.3, 0.06, 0.12, M.steelD, lamps, -1.05, 0.95, -0.45);
+regBody(lamps, 31.8, [0, 2.0, 0]);
 
 /* boom → stick → bucket (pivot berantai) */
 const boomPivot = new THREE.Group();
 boomPivot.position.set(0.0, 0.22, 0);
 house.add(boomPivot);
-const boomMesh = box(2.6, 0.32, 0.34, M.gold, boomPivot, 1.3, 0, 0);
-regBody(boomMesh, 32.0, [0, 1.8, 0]);
+const boomMesh = new THREE.Group();
 boomPivot.add(boomMesh);
-const boomCyl = cylX(0.13, 0.9, M.steelL, boomPivot, 0.55, 0.42, 0, 16);
-regBody(boomCyl, 32.0, [0, 1.8, 0]);
+// boom: 2 pelat paralel + pin
+for (const z of [-0.17, 0.17]) {
+  box(2.6, 0.3, 0.08, M.gold, boomMesh, 1.3, 0, z);
+}
+box(2.4, 0.1, 0.36, M.goldD, boomMesh, 1.3, 0.12, 0);
+box(2.4, 0.1, 0.36, M.goldD, boomMesh, 1.3, -0.12, 0);
+cylZ(0.09, 0.46, M.steelD, boomMesh, 0.05, 0, 0, 12);
+cylZ(0.07, 0.44, M.steelD, boomMesh, 2.55, 0, 0, 12);
+// dudukan silinder boom
+box(0.24, 0.18, 0.5, M.steelD, boomMesh, 0.7, 0.2, 0);
+// selang hidrolik (garis tipis)
+box(2.2, 0.03, 0.03, M.dark, boomMesh, 1.3, 0.24, 0.2);
+box(2.2, 0.03, 0.03, M.dark, boomMesh, 1.3, -0.24, -0.2);
+regBody(boomMesh, 32.0, [0, 1.8, 0]);
+
+const boomCyl = new THREE.Group();
 boomPivot.add(boomCyl);
+cylX(0.1, 0.9, M.steelL, boomCyl, 0.55, 0.42, 0, 14);
+cylX(0.055, 0.6, M.steelD, boomCyl, 0.95, 0.42, 0, 10);
+regBody(boomCyl, 32.0, [0, 1.8, 0]);
 
 const stickPivot = new THREE.Group();
 stickPivot.position.set(2.6, 0, 0);
 boomPivot.add(stickPivot);
-const stickMesh = box(1.8, 0.28, 0.3, M.gold, stickPivot, 0.9, 0, 0);
-regBody(stickMesh, 32.4, [0, 1.6, 0]);
+const stickMesh = new THREE.Group();
 stickPivot.add(stickMesh);
-const stickCyl = cylX(0.11, 0.8, M.steelL, stickPivot, 0.5, 0.32, 0, 16);
-regBody(stickCyl, 32.4, [0, 1.6, 0]);
-stickPivot.add(stickCyl);
+for (const z of [-0.15, 0.15]) box(1.8, 0.26, 0.07, M.gold, stickMesh, 0.9, 0, z);
+box(1.6, 0.09, 0.32, M.goldD, stickMesh, 0.9, 0.1, 0);
+box(1.6, 0.09, 0.32, M.goldD, stickMesh, 0.9, -0.1, 0);
+cylZ(0.08, 0.42, M.steelD, stickMesh, 0.04, 0, 0, 12);
+cylZ(0.065, 0.4, M.steelD, stickMesh, 1.78, 0, 0, 12);
+box(0.22, 0.16, 0.44, M.steelD, stickMesh, 0.5, 0.18, 0);
+regBody(stickMesh, 32.4, [0, 1.6, 0]);
 
+const stickCyl = new THREE.Group();
+stickPivot.add(stickCyl);
+cylX(0.09, 0.8, M.steelL, stickCyl, 0.5, 0.3, 0, 14);
+cylX(0.05, 0.5, M.steelD, stickCyl, 0.9, 0.3, 0, 10);
+regBody(stickCyl, 32.4, [0, 1.6, 0]);
+
+/* bucket: bentuk sekop, bukan kotak */
 const bucketPivot = new THREE.Group();
 bucketPivot.position.set(1.8, 0, 0);
 stickPivot.add(bucketPivot);
-const bucketMesh = box(0.95, 0.85, 0.85, M.red, bucketPivot, 0.34, -0.15, 0);
-regBody(bucketMesh, 32.8, [0, 1.4, 0]);
+const bucketMesh = new THREE.Group();
 bucketPivot.add(bucketMesh);
-for (let i = 0; i < 4; i++) {
-  const tooth = mesh(new THREE.ConeGeometry(0.07, 0.24, 8), M.steelD, bucketPivot);
-  tooth.position.set(0.85, -0.5, -0.3 + i * 0.2);
-  tooth.rotation.z = -Math.PI / 2;
-  regBody(tooth, 32.8, [0, 1.4, 0]);
-  bucketPivot.add(tooth);
+// punggung bucket (miring), dasar, dua sisi
+const back = box(0.1, 0.85, 0.86, M.red, bucketMesh, 0.28, -0.18, 0); back.rotation.z = 0.22;
+box(0.62, 0.1, 0.86, M.red, bucketMesh, 0.55, -0.52, 0);
+for (const z of [-0.43, 0.43]) {
+  box(0.7, 0.8, 0.07, M.red, bucketMesh, 0.5, -0.2, z);
 }
+// tepi potong & gigi
+box(0.12, 0.16, 0.9, M.steelD, bucketMesh, 0.86, -0.56, 0).rotation.z = 0.1;
+for (let i = 0; i < 5; i++) {
+  const tooth = mesh(new THREE.ConeGeometry(0.065, 0.26, 6), M.steelL, bucketMesh);
+  tooth.position.set(0.96, -0.58, -0.36 + i * 0.18);
+  tooth.rotation.z = -Math.PI / 2;
+}
+// sumbu/ pin bucket
+cylZ(0.08, 0.9, M.steelD, bucketMesh, 0.05, 0.1, 0, 12);
+regBody(bucketMesh, 32.8, [0, 1.4, 0]);
 
-/* gundukan tanah */
+/* gundukan tanah + batu */
 const mound = new THREE.Group();
-const moundB = mesh(new THREE.ConeGeometry(1.2, 0.75, 16), M.woodD, mound);
-moundB.position.set(2.9, 0.37, 0);
+{
+  const g1 = mesh(new THREE.ConeGeometry(1.35, 0.8, 18), M.woodD, mound);
+  g1.position.set(2.95, 0.4, 0);
+  const g2 = mesh(new THREE.ConeGeometry(0.85, 0.5, 14), M.wood, mound);
+  g2.position.set(3.7, 0.25, 0.45);
+  const g3 = mesh(new THREE.ConeGeometry(0.7, 0.4, 12), M.woodD, mound);
+  g3.position.set(2.3, 0.2, -0.6);
+  for (const [x, y, z, r] of [[3.3, 0.16, 0.8, 0.16], [2.6, 0.13, -0.8, 0.12], [4.0, 0.1, -0.3, 0.1]]) {
+    const rock = sph(r, M.steelD, mound, x, y, z);
+    rock.scale.y = 0.7;
+  }
+}
 regBody(mound, 33.2, [0, 1.2, 0]);
 bodyRoot.add(mound);
 
@@ -675,11 +790,24 @@ function updateBodyWork() {
     boomPivot.rotation.z = 0.30 + 0.22 * s;
     stickPivot.rotation.z = -1.72 + 0.42 * s2;
     bucketPivot.rotation.z = 0.25 + 0.65 * s3;
+    /* track berjalan saat excavator bekerja */
+    const tc = theta * 0.03;
+    for (const tr of tracks) {
+      tr.drive.rotation.z = -tc;
+      tr.idler.rotation.z = tc;
+    }
+    branchSway(p);
   } else {
     boomPivot.rotation.z = 0.611;
     stickPivot.rotation.z = -1.745;
     bucketPivot.rotation.z = 1.134;
   }
+}
+
+/* ayunkan pilinan lengan */
+function branchSway(p) {
+  boomCyl.rotation.z = 0.15 * Math.sin(p * 1.4 + 0.3);
+  stickCyl.rotation.z = -0.12 * Math.sin(p * 1.4 + 1.4);
 }
 
 function updateEngine(dt) {
@@ -800,9 +928,9 @@ function updateCamera() {
   }
   if (t > WORK_T) {
     const k = Math.min(1, (t - WORK_T) / 2);
-    r = THREE.MathUtils.lerp(r, 37, k);
-    ty = THREE.MathUtils.lerp(ty, 5.8, k);
-    el = THREE.MathUtils.lerp(el, 0.22, k);
+    r = THREE.MathUtils.lerp(r, 47, k);
+    ty = THREE.MathUtils.lerp(ty, 6.4, k);
+    el = THREE.MathUtils.lerp(el, 0.24, k);
     az += 0.16 * Math.sin((t - WORK_T) * 0.25);
   }
 
@@ -966,7 +1094,7 @@ function drawSubtitle(text, alpha) {
   ctx.textBaseline = 'middle';
   const lines = wrap(text, W - 96);
   const lh = 40;
-  const baseY = H - 150 - (lines.length - 1) * lh;
+  const baseY = H - 236 - (lines.length - 1) * lh;
   ctx.lineWidth = 9;
   ctx.strokeStyle = 'rgba(0,0,0,0.9)';
   ctx.lineJoin = 'round';
