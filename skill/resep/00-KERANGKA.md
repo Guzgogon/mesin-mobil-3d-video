@@ -9,11 +9,13 @@ Folder ini berisi **angka konkret** untuk setiap mesin di [DAFTAR-MESIN.md](../D
 | `02-pertanian.md` | 18 mesin pertanian |
 | `03-perkakas.md` | 24 mesin perkakas konvensional |
 | `04-manufaktur.md` | 35 mesin produksi manufaktur |
-| `05-perkebunan.md` | 30 proses/mesin perkebunan |
-| `06-rumahtangga.md` | 32 mesin rumah tangga |
-| `07-medis.md` | 28 mesin medis & kesehatan |
+| `05-perkebunan.md` | 28 proses/mesin perkebunan |
+| `06-rumahtangga.md` | 30 mesin rumah tangga |
+| `07-medis.md` | 27 mesin medis & kesehatan |
 | `08-lingkungan.md` | 26 mesin pengolahan lingkungan |
 | `09-gaya-parameter.md` | Angka konkret 15 gaya visual |
+
+Total: **208 mesin** (20 + 18 + 24 + 35 + 28 + 30 + 27 + 26).
 
 ---
 
