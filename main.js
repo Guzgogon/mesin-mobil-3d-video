@@ -1210,7 +1210,7 @@ function drawSubtitle(text, alpha) {
   ctx.textBaseline = 'middle';
   const lines = wrap(text, W - 96);
   const lh = 40;
-  const baseY = 520 - (lines.length - 1) * lh;   // dinaikkan agar tidak menutupi mesin
+  const baseY = H - 150 - (lines.length - 1) * lh;   // di bawah mesin, tidak menutupi komponen
   ctx.lineWidth = 9;
   ctx.strokeStyle = 'rgba(0,0,0,0.9)';
   ctx.lineJoin = 'round';
