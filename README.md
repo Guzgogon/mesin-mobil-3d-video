@@ -25,6 +25,7 @@ Video animasi 3D prosedural **"BUILD A CAR ENGINE FROM SCRATCH"** — 40 detik, 
 | `skill/PROMPT-MUSE.md` | Kumpulan prompt siap pakai untuk muse: dasar, per gaya, per latar, instalasi, per bidang, versi bersih (tanpa tombol). |
 | `skill/resep/` | **Angka konkret untuk semua mesin**: `00-KERANGKA.md` (notasi & konvensi) + `01-tambang.md` … `08-lingkungan.md` (part, posisi, gerakan, langkah, cek) + `09-gaya-parameter.md` (kode 15 gaya visual) + `10-part-tambahan.md` (aturan perakitan padat + part pengisi). |
 | `skill/CARA-MENYALIN.md` | Cara menyalin skill ke AI Anda (Claude, ChatGPT, Gemini, dll.) |
+| `skill/MULAI.md` | **Mode otomatis**: satu prompt, muse menjalankan semua tahap (baca → kerjakan → cek → lapor) sendiri |
 | `skill-kerja/SKILL.md` | Skill cara kerja AI: baca repo tuntas, kerjakan sampai selesai, verifikasi, belajar mandiri |
 | `skill-kerja/PELAJARAN.md` | Catatan pelajaran dari proyek ini; dibaca sebelum mulai, ditambah setelah selesai |
 

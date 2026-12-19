@@ -158,3 +158,4 @@ Versi bersih / production:
 3. **Minta minimal 18 langkah perakitan** (`resep/10-part-tambahan.md`).
 4. **Minta periksa dengan `window.__engine(19)`** sebelum selesai.
 5. **Minta versi bersih** kalau hasilnya mau diunggah.
+6. **Kalau ingin otomatis penuh** (muse menjalankan tahap 0–6 sendiri tanpa ditanya), pakai mode otomatis di [MULAI.md](MULAI.md) — satu prompt, nilai bawaan sudah diisi.
