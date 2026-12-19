@@ -14,6 +14,7 @@ Folder ini berisi **angka konkret** untuk setiap mesin di [DAFTAR-MESIN.md](../D
 | `07-medis.md` | 27 mesin medis & kesehatan |
 | `08-lingkungan.md` | 26 mesin pengolahan lingkungan |
 | `09-gaya-parameter.md` | Kode + angka 15 gaya visual (siap salin) |
+| `10-part-tambahan.md` | Aturan perakitan padat (18–32 langkah) + daftar part pengisi per bidang |
 
 Total: **208 mesin** (20 + 18 + 24 + 35 + 28 + 30 + 27 + 26).
 
@@ -203,6 +204,7 @@ Tambahkan `T:` bila judul tidak memakai pola `['BUILD A', '<MESIN>', 'FROM SCRAT
 5. Isi `STEPS`/`STROKES`/`CHAPTER_TAGS` dari `S:`/`K:`; kalau jumlah langkah beda, bagi rata di rentang 0.6–16.4 dan 21–36.
 6. Tulis hook `window.__mesin(t)` yang mengembalikan posisi kunci + jalankan cek `V:`.
 7. Pastikan tidak ada part di bawah `y = 0` (kecuali pit/dasar), dan tidak ada part yang melayang di t = 19.
+8. **Perakitan padat**: jadikan **18–32 langkah** dengan memecah part besar (badan → baut → paking → tutup → selang → label) dan menambah part pengisi khas bidang — daftar + rumus waktunya di [10-part-tambahan.md](10-part-tambahan.md).
 
 ### Jebakan yang paling sering terjadi di resep ini
 

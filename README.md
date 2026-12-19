@@ -20,7 +20,7 @@ Video animasi 3D prosedural **"BUILD A CAR ENGINE FROM SCRATCH"** — 40 detik, 
 | `skill/DAFTAR-MESIN.md` | Katalog mesin per bidang (alat berat pertambangan, pertanian, perkakas konvensional, manufaktur, perkebunan, rumah tangga, medis, lingkungan) dengan bagian yang digambar dan gerakan kunci. |
 | `skill/PANGGUNG.md` | 14 konsep latar & panggung video (studio ungu, bengkel kayu, kaca gelap, teater, hangar, lab, angkasa, bawah air, gurun, hutan, kota malam, tambang, museum, neon grid) dengan 4 model alas siap kode. |
 | `skill/INSTALASI.md` | Konsep babak ke-4: bodi mesin besar muncul, mesin masuk ke bay, lalu bodi bekerja (timeline 56 dtk, `engineRoot`/`bodyRoot`, skala, angka bay 16 mesin, kamera, overlay, cek). |
-| `skill/resep/` | **Angka konkret untuk semua mesin**: `00-KERANGKA.md` (notasi & konvensi) + `01-tambang.md` … `08-lingkungan.md` (part, posisi, gerakan, langkah, cek) + `09-gaya-parameter.md` (angka 15 gaya visual). |
+| `skill/resep/` | **Angka konkret untuk semua mesin**: `00-KERANGKA.md` (notasi & konvensi) + `01-tambang.md` … `08-lingkungan.md` (part, posisi, gerakan, langkah, cek) + `09-gaya-parameter.md` (kode 15 gaya visual) + `10-part-tambahan.md` (aturan perakitan padat + part pengisi). |
 | `skill/CARA-MENYALIN.md` | Cara menyalin skill ke AI Anda (Claude, ChatGPT, Gemini, dll.) |
 | `skill-kerja/SKILL.md` | Skill cara kerja AI: baca repo tuntas, kerjakan sampai selesai, verifikasi, belajar mandiri |
 | `skill-kerja/PELAJARAN.md` | Catatan pelajaran dari proyek ini; dibaca sebelum mulai, ditambah setelah selesai |

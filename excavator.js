@@ -456,6 +456,98 @@ const charge = [];
 }
 
 /* ============================================================
+   PART TAMBAHAN (detail perakitan, biar tidak monoton)
+   ============================================================ */
+{
+  // baut dudukan alas (4)
+  for (let i = 0; i < 4; i++) {
+    const x = i < 2 ? -1.85 : 1.85;
+    const z = i % 2 ? 1.0 : -1.0;
+    const b = cylY(0.1, 0.14, M.gold, engineRoot, x, -0.15, z, 12);
+    reg(b, 0.9 + i * 0.07, [0, 2.2, 0]);
+  }
+  // mur flywheel
+  const nut = cylX(0.2, 0.14, M.goldD, engineRoot, -2.06, CRANK_Y, 0, 18);
+  reg(nut, 2.9, [0, 3.6, 0]);
+  // bantalan utama (cap + 2 baut)
+  const cap = box(0.72, 0.22, 1.05, M.steelD, engineRoot, 0, CRANK_Y - 0.62, 0);
+  reg(cap, 3.2, [0, 3.2, 0]);
+  for (const sx of [-0.26, 0.26]) {
+    const bb = cylY(0.08, 0.18, M.gold, engineRoot, sx, CRANK_Y - 0.42, 0.36, 10);
+    reg(bb, 3.35, [0, 3.2, 0]);
+  }
+  // pin piston
+  const pin = cylX(0.1, 0.95, M.steelD, engineRoot, 0, CRANK_Y + R + 0.35, 0, 14);
+  reg(pin, 6.2, [0, 2.6, 0]);
+  // bak oli + dipstick + filter oli
+  const pan = box(1.5, 0.3, 1.1, M.steelD, engineRoot, 0, 0.92, 0);
+  reg(pan, 6.8, [0, 2.4, 0]);
+  const dip = cylY(0.03, 0.9, M.gold, engineRoot, 0.72, 1.3, 0.42, 8);
+  reg(dip, 7.0, [0, 2.6, 0]);
+  const filt = cylX(0.22, 0.35, M.white, engineRoot, 0.95, 1.25, -0.42, 16);
+  reg(filt, 7.2, [0, 2.4, 0]);
+  // baut blok (4)
+  for (let i = 0; i < 4; i++) {
+    const x = i < 2 ? -0.72 : 0.72;
+    const z = i % 2 ? 0.5 : -0.5;
+    const bb = cylY(0.07, 0.2, M.gold, engineRoot, x, 2.85, z, 10);
+    reg(bb, 7.8 + i * 0.05, [0, 2.6, 0]);
+  }
+  // paking kepala silinder
+  const gasket = box(1.72, 0.03, 1.28, M.steelL, engineRoot, 0, HEAD_TOP - 0.2, 0);
+  reg(gasket, 8.4, [0, 2.6, 0]);
+  // baut kepala silinder (4)
+  for (let i = 0; i < 4; i++) {
+    const x = i < 2 ? -0.78 : 0.78;
+    const z = i % 2 ? 0.5 : -0.5;
+    const hb = cylY(0.075, 0.16, M.goldD, engineRoot, x, HEAD_TOP + 0.14, z, 10);
+    reg(hb, 9.05 + i * 0.05, [0, 2.6, 0]);
+  }
+  // tutup katup (valve cover)
+  const cover = box(1.78, 0.14, 1.32, M.gold, engineRoot, 0, CAM_Y + 0.24, 0);
+  reg(cover, 10.8, [0, 2.8, 0]);
+  // pulley engkol
+  const pulley = cylX(0.42, 0.28, M.goldD, engineRoot, -2.45, CRANK_Y, 0, 24);
+  reg(pulley, 11.2, [2.2, 0, 0]);
+  // tutup rantai timing
+  const tcover = box(0.26, 2.6, 1.3, M.gold, engineRoot, SPR_X + 0.25, 2.65, 0);
+  reg(tcover, 12.0, [2.2, 0, 0]);
+  // alternator + braket + sabuk
+  const alt = cylX(0.32, 0.62, M.steel, engineRoot, -2.3, 3.0, 0.75, 20);
+  reg(alt, 12.4, [0, 2.8, 0]);
+  const altBr = box(0.5, 0.2, 0.3, M.steelD, engineRoot, -2.0, 2.95, 0.6);
+  reg(altBr, 12.5, [0, 2.8, 0]);
+  const belt = box(0.07, 1.75, 0.34, M.dark, engineRoot, -2.38, 2.2, 0.3);
+  belt.rotation.z = -0.09;
+  reg(belt, 12.8, [0, 2.8, 0]);
+  // sensor + kabel
+  const sensor = cylX(0.07, 0.25, M.gold, engineRoot, 1.1, 1.9, 0.45, 12);
+  reg(sensor, 14.8, [0, 2.4, 0]);
+  const sensorWire = box(0.5, 0.04, 0.04, M.dark, engineRoot, 1.35, 1.9, 0.45);
+  reg(sensorWire, 14.9, [0, 2.4, 0]);
+  // starter + gear
+  const starter = cylX(0.24, 0.7, M.steelD, engineRoot, -1.45, 1.05, -0.5, 18);
+  reg(starter, 15.0, [0, 2.6, 0]);
+  const starterGear = cylX(0.14, 0.2, M.gold, engineRoot, -1.02, 1.05, -0.5, 14);
+  reg(starterGear, 15.1, [0, 2.6, 0]);
+  // saringan udara
+  const airFilter = cylY(0.34, 0.28, M.dark, engineRoot, -1.55, 3.05, -0.55, 20);
+  reg(airFilter, 15.4, [0, 2.8, 0]);
+  const airElbow = cylX(0.12, 0.5, M.steelD, engineRoot, -0.95, 3.0, -0.55, 12);
+  reg(airElbow, 15.5, [0, 2.8, 0]);
+  // baterai + 2 terminal
+  const batt = box(0.95, 0.5, 0.62, M.dark, engineRoot, 1.65, 0.55, 0.95);
+  reg(batt, 15.8, [0, 2.4, 0]);
+  for (const sx of [-0.3, 0.3]) {
+    const term = cylY(0.05, 0.12, M.red, engineRoot, 1.65 + sx, 0.86, 0.95, 8);
+    reg(term, 15.9, [0, 2.4, 0]);
+  }
+  // papan nama mesin
+  const plate = box(1.0, 0.28, 0.04, M.gold, engineRoot, 1.0, -0.02, 1.27);
+  reg(plate, 16.2, [0, 2.2, 0]);
+}
+
+/* ============================================================
    BODI EXCAVATOR (resep T-01, skala 2.4)
    ============================================================ */
 const BODY_SCALE = 2.4;
@@ -958,16 +1050,37 @@ const TITLE_TOTAL = TITLE_LINES.join('').length;
 
 const STEPS = [
   { t: 0.6, label: 'BASE PLATE', sub: 'Semua dimulai dari alas kayu: tempat mesin berdiri.' },
+  { t: 0.9, label: 'MOUNT BOLTS', sub: 'Empat baut mengunci dudukan mesin ke alas.' },
   { t: 2.2, label: 'CRANKSHAFT', sub: 'Poros engkol mengubah gerak naik-turun piston jadi putaran.' },
-  { t: 4.2, label: 'CONNECTING RODS', sub: 'Batang piston menyambung engkol ke piston.' },
-  { t: 5.8, label: 'PISTONS', sub: 'Piston naik-turun di dalam silinder.' },
+  { t: 2.9, label: 'FLYWHEEL NUT', sub: 'Mur besar mengunci flywheel ke ujung engkol.' },
+  { t: 3.2, label: 'MAIN BEARINGS', sub: 'Bantalan utama memegang engkol supaya putarannya stabil.' },
+  { t: 4.2, label: 'CONNECTING ROD', sub: 'Batang piston menyambung engkol ke piston.' },
+  { t: 5.8, label: 'PISTON', sub: 'Piston naik-turun di dalam silinder.' },
+  { t: 6.2, label: 'PISTON PIN', sub: 'Pin mengikat piston ke batang piston.' },
+  { t: 6.8, label: 'OIL PAN', sub: 'Bak oli menampung pelumas di bawah mesin.' },
+  { t: 7.0, label: 'DIPSTICK', sub: 'Tongkat ukur untuk memeriksa tinggi oli.' },
+  { t: 7.2, label: 'OIL FILTER', sub: 'Filter oli menyaring kotoran sebelum oli beredar.' },
   { t: 7.4, label: 'CYLINDER BLOCK', sub: 'Blok silinder: rumah tempat piston bekerja. Transparan biar kelihatan.' },
+  { t: 7.8, label: 'BLOCK BOLTS', sub: 'Baut blok mengencangkan silinder ke bak engkol.' },
+  { t: 8.4, label: 'HEAD GASKET', sub: 'Paking kepala silinder merapatkan ruang bakar.' },
   { t: 8.8, label: 'CYLINDER HEAD', sub: 'Kepala silinder menutup ruang bakar dari atas.' },
+  { t: 9.05, label: 'HEAD BOLTS', sub: 'Baut kepala mengunci silinder dengan torsi tinggi.' },
   { t: 9.4, label: 'VALVES & SPRINGS', sub: 'Klep mengatur kapan gas boleh lewat. Pegas mengembalikannya.' },
   { t: 10.2, label: 'CAMSHAFT', sub: 'Camshaft menekan klep sesuai urutan, setengah putaran engkol.' },
+  { t: 10.8, label: 'VALVE COVER', sub: 'Tutup katup melindungi camshaft dan klep.' },
+  { t: 11.2, label: 'CRANK PULLEY', sub: 'Pulley engkol menjadi penggerak sabuk aksesori.' },
   { t: 11.6, label: 'TIMING CHAIN', sub: 'Rantai mengikat engkol dan camshaft supaya klep tepat waktu.' },
-  { t: 12.6, label: 'SPARK PLUGS', sub: 'Busi menyulut campuran di akhir langkah kompresi.' },
-  { t: 13.8, label: 'INTAKE & EXHAUST', sub: 'Pipa biru mengantar campuran, pipa oranye membuang gas sisa.' },
+  { t: 12.0, label: 'TIMING COVER', sub: 'Tutup rantai menjaga timing tetap kering dan bersih.' },
+  { t: 12.4, label: 'ALTERNATOR', sub: 'Alternator mengisi baterai saat mesin berputar.' },
+  { t: 12.6, label: 'SPARK PLUG', sub: 'Busi menyulut campuran di akhir langkah kompresi.' },
+  { t: 12.8, label: 'DRIVE BELT', sub: 'Sabuk menghubungkan pulley engkol ke alternator.' },
+  { t: 13.8, label: 'INTAKE PIPE', sub: 'Pipa biru mengantar campuran udara-bensin ke silinder.' },
+  { t: 14.4, label: 'EXHAUST PIPE', sub: 'Pipa oranye membuang gas sisa pembakaran.' },
+  { t: 14.8, label: 'SENSOR', sub: 'Sensor membaca suhu dan tekanan mesin.' },
+  { t: 15.0, label: 'STARTER', sub: 'Starter memutar engkol pertama kali saat kunci dinyalakan.' },
+  { t: 15.4, label: 'AIR FILTER', sub: 'Saringan udara menyaring debu sebelum masuk mesin.' },
+  { t: 15.8, label: 'BATTERY', sub: 'Baterai menyimpan listrik untuk starter dan busi.' },
+  { t: 16.2, label: 'NAMEPLATE', sub: 'Papan nama menandai mesin ini sudah selesai dirakit.' },
 ];
 
 const STROKES = [
@@ -1094,7 +1207,7 @@ function drawSubtitle(text, alpha) {
   ctx.textBaseline = 'middle';
   const lines = wrap(text, W - 96);
   const lh = 40;
-  const baseY = H - 236 - (lines.length - 1) * lh;
+  const baseY = H - 290 - (lines.length - 1) * lh;
   ctx.lineWidth = 9;
   ctx.strokeStyle = 'rgba(0,0,0,0.9)';
   ctx.lineJoin = 'round';
