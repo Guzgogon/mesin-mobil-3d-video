@@ -184,7 +184,7 @@ const R = 0.55;
 const ROD_L = 0.78;
 const BLOCK_TOP = 2.9;
 const HEAD_TOP = 3.35;
-const CAM_Y = 3.35;
+const CAM_Y = 3.98;
 const SPR_X = 2.35;
 
 let theta = 0;
@@ -691,6 +691,7 @@ function updateEngine(dt) {
   const thDeg = theta;
   const started = t >= IGNITE;
 
+  crank.position.copy(crank.userData.base).add(crank.userData.off);
   crank.rotation.x = thDeg;
 
   /* satu silinder */
@@ -728,28 +729,38 @@ function updateEngine(dt) {
     plugs[0].scale.setScalar(firing ? 1.3 : 1);
   }
 
+  cams[0].position.copy(cams[0].userData.base).add(cams[0].userData.off);
+  cams[1].position.copy(cams[1].userData.base).add(cams[1].userData.off);
   cams[0].rotation.x = thDeg / 2;
   cams[1].rotation.x = thDeg / 2;
+  camSprocket.position.copy(camSprocket.userData.base).add(camSprocket.userData.off);
+  crankSprocket.position.copy(crankSprocket.userData.base).add(crankSprocket.userData.off);
   camSprocket.rotation.x = thDeg / 2;
   crankSprocket.rotation.x = thDeg;
   flywheelSpin();
 
   /* rantai */
-  if (t >= 11.6) {
-    chain.visible = true;
-    const phase = ((thDeg * 0.3) / chainLen) % 1;
-    for (let i = 0; i < N_LINKS; i++) {
-      let u = (i / N_LINKS + phase) % 1;
-      if (u < 0) u += 1;
-      const p = chainCurve.getPointAt(u);
-      const tan = chainCurve.getTangentAt(u);
-      chainDummy.position.copy(p);
-      chainDummy.rotation.set(-Math.atan2(tan.z, tan.y), 0, 0);
-      chainDummy.scale.setScalar(1);
-      chainDummy.updateMatrix();
-      chain.setMatrixAt(i, chainDummy.matrix);
+  {
+    const ck = THREE.MathUtils.clamp((t - 11.6) / 0.55, 0, 1);
+    const ce = ck <= 0 ? 0 : easeOutBack(ck);
+    chain.visible = ck > 0;
+    chain.position.set(2.4 * (1 - ce), 0, 0);
+    chain.scale.setScalar(0.9 + 0.1 * ce);
+    if (chain.visible) {
+      const phase = ((thDeg * 0.3) / chainLen) % 1;
+      for (let i = 0; i < N_LINKS; i++) {
+        let u = (i / N_LINKS + phase) % 1;
+        if (u < 0) u += 1;
+        const p = chainCurve.getPointAt(u);
+        const tan = chainCurve.getTangentAt(u);
+        chainDummy.position.copy(p);
+        chainDummy.rotation.set(-Math.atan2(tan.z, tan.y), 0, 0);
+        chainDummy.scale.setScalar(1);
+        chainDummy.updateMatrix();
+        chain.setMatrixAt(i, chainDummy.matrix);
+      }
+      chain.instanceMatrix.needsUpdate = true;
     }
-    chain.instanceMatrix.needsUpdate = true;
   }
 }
 function flywheelSpin() { /* flywheel adalah anak crank → ikut berputar */ }
@@ -1248,6 +1259,17 @@ window.__engine = (time) => {
   theta = 0;
   landed = false;
   if (engineRoot.parent !== scene) scene.attach(engineRoot);
+  engineRoot.position.set(0, 0, 0);
+  engineRoot.rotation.set(0, 0, 0);
+  engineRoot.scale.setScalar(1);
+  for (const o of entrances) {
+    o.visible = false;
+    o.scale.setScalar(0.9);
+    if (!o.userData.driven) {
+      o.userData.off.set(0, 0, 0);
+      o.position.copy(o.userData.base).add(o.userData.from);
+    }
+  }
   const step = 1 / 30;
   for (let s = 0; s < target; s += step) {
     t = Math.min(target, s + step);
