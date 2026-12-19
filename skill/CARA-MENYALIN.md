@@ -49,7 +49,7 @@ Setelah AI selesai menulis `index.html` + `main.js`, jalankan di browser (atau p
 Ada dua skill di repo ini:
 | Folder | Isi | Untuk apa |
 |---|---|---|
-| `skill/` | `SKILL.md` + `VARIAN.md` + `GAYA.md` + `DAFTAR-MESIN.md` + `resep/` | Resep video mesin 3D (isi + varian + gaya visual + katalog + angka per mesin) |
+| `skill/` | `SKILL.md` + `VARIAN.md` + `GAYA.md` + `DAFTAR-MESIN.md` + `PANGGUNG.md` + `resep/` | Resep video mesin 3D (isi + varian + gaya visual + katalog + latar/panggung + angka per mesin) |
 | `skill-kerja/` | `SKILL.md` + `PELAJARAN.md` | Cara kerja AI: baca repo tuntas, kerjakan sampai selesai, verifikasi, belajar mandiri (cara) |
 
 Pasang keduanya dengan cara yang sama: untuk Claude Code taruh `skill-kerja/` di `.claude/skills/tuntas-baca-repo/` (harus berisi `SKILL.md` dan `PELAJARAN.md`), lalu sebut namanya: "pakai skill tuntas-baca-repo dan mesin-3d-prosedural". Untuk AI yang hanya punya kotak instruksi, tempel isi `skill-kerja/SKILL.md` ke system/custom instruction, sedangkan `skill-kerja/PELAJARAN.md` dilampirkan atau ditempel di chat pertama. `PELAJARAN.md` harus bisa ditulis AI Anda (di repo/catatan proyeknya) supaya pelajarannya bertambah tiap sesi.
