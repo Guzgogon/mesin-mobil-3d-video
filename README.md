@@ -38,11 +38,14 @@ Video animasi 3D prosedural **"BUILD A CAR ENGINE FROM SCRATCH"** — 40 detik, 
 Kirim ke AI Anda:
 
 ```
-Baca https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d/main/skill/SKILL.md
+Baca https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/SKILL.md
+dan https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/VARIAN.md
+dan https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/GAYA.md
 lalu ikuti resepnya untuk membuat video "cara kerja ..." potret 9:16.
+Gaya yang saya pilih: <nama gaya dari GAYA.md, mis. X-Ray / Transparent Neon>.
 ```
 
-Ganti `cara kerja ...` dengan topik Anda; untuk topik lain, yang perlu diganti hanya `STEPS`, `STROKES`, `CHAPTER_TAGS`, dan daftar komponen. Detail dan cara menyalin untuk tiap AI ada di [`skill/CARA-MENYALIN.md`](skill/CARA-MENYALIN.md).
+Ganti `cara kerja ...` dengan topik Anda; untuk topik lain, yang perlu diganti hanya `STEPS`, `STROKES`, `CHAPTER_TAGS`, dan daftar komponen. Daftar gaya visual ada di [`skill/GAYA.md`](skill/GAYA.md), varian mesin di [`skill/VARIAN.md`](skill/VARIAN.md), dan cara menyalin untuk tiap AI ada di [`skill/CARA-MENYALIN.md`](skill/CARA-MENYALIN.md).
 
 ## Catatan
 
