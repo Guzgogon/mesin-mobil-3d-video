@@ -877,6 +877,7 @@ let t = 0;
 let paused = false;
 let last = performance.now();
 let recording = false;
+let uiHidden = false;
 let recorder = null;
 let chunks = [];
 let theta = 0;
@@ -1509,6 +1510,8 @@ function startRecording() {
     return;
   }
   chunks = [];
+  uiHidden = true;
+  document.getElementById('controls').style.visibility = 'hidden';
   const stream = view.captureStream(30);
   recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
   recorder.ondataavailable = (e) => {
@@ -1534,6 +1537,7 @@ function startRecording() {
     btnRec.classList.remove('on');
     btnRec.textContent = 'Rekam';
     statusEl.textContent = '';
+    if (uiHidden) { document.getElementById('controls').style.visibility = ''; uiHidden = false; }
     uploadVideo(blob, ext);
   };
   restart();

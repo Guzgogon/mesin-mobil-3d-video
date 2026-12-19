@@ -205,6 +205,7 @@ let chunks = [];
 let lastBlob = null;
 let lastUrl = '';
 let landed = false;
+let uiHidden = false;
 
 const PHASE = [0, Math.PI, Math.PI, 0];
 const CYCLE0 = [0.5, 0.75, 0.25, 0.0];
@@ -1441,6 +1442,8 @@ function startRecording() {
   if (!mime) { statusEl.textContent = 'Format rekaman tidak didukung.'; return; }
   restart();
   chunks = [];
+  uiHidden = true;
+  document.getElementById('controls').style.visibility = 'hidden';
   const stream = view.captureStream(30);
   recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 6000000 });
   recorder.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
@@ -1462,6 +1465,7 @@ function startRecording() {
     btnRec.classList.remove('on');
     btnRec.textContent = 'Rekam 56 dtk';
     statusEl.textContent = '';
+    if (uiHidden) { document.getElementById('controls').style.visibility = ''; uiHidden = false; }
     stream.getTracks().forEach((tr) => tr.stop());
   };
   recorder.start(100);
