@@ -320,6 +320,7 @@ Fungsi ini juga harus memanggil `renderOnce()` (update → camera → render →
 
 - **Semua varian** (motor, mobil, 2-tak, diesel, Wankel, V, boxer, radial, listrik, jet, uap, roket, gearbox, baterai, dst.) ada di [VARIAN.md](VARIAN.md): tabel keluarga, rumus `PHASE`/`CYCLE0`, kinematika 3D universal untuk V/radial/boxer, daftar part yang diganti, template teks, dan prompt siap pakai.
 - **Daftar gaya visual** (cel-shaded, x-ray neon, blueprint, exploded, retro pixel, cyberpunk, isometric, dll.) ada di [GAYA.md](GAYA.md). Setiap gaya punya deskripsi singkat + perubahan kode yang perlu dilakukan. AI tinggal memilih nomor gaya dan menerapkan perubahannya.
+- **Katalog mesin per bidang** (alat berat pertambangan, mesin pertanian, perkakas konvensional, produksi manufaktur, perkebunan, rumah tangga, medis, pengolahan lingkungan) ada di [DAFTAR-MESIN.md](DAFTAR-MESIN.md): nama mesin, bagian yang digambar, dan gerakan kuncinya.
 - Ganti `STEPS`, `STROKES`, `CHAPTER_TAGS`, `TITLE_LINES`, `CTA` → topik baru (gearbox, baterai lithium, roller coaster, dsb.). Judul kartu memakai 3 baris, huruf ±27 total supaya efek ketik pas.
 - Gearbox: 2 roda gigi dengan jumlah gigi berbeda, rasio putaran berbalik, material kuningan; pakai `makeSprocket` sebagai dasar gigi.
 - Baterai: lempeng anoda–katoda–separator, aliran ion sebagai `Points` (pola sama seperti partikel campuran), elektron di kabel sebagai `Points` kecil.

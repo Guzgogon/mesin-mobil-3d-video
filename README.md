@@ -17,6 +17,7 @@ Video animasi 3D prosedural **"BUILD A CAR ENGINE FROM SCRATCH"** — 40 detik, 
 | `skill/SKILL.md` | **Resep final** untuk AI — semua angka agar hasilnya bisa diulang |
 | `skill/VARIAN.md` | Resep semua keluarga mesin: motor, mobil, 2-tak, diesel, Wankel, V/boxer/radial, listrik, jet, uap, roket, gearbox, baterai, dst. |
 | `skill/GAYA.md` | 15 pilihan gaya visual (cel-shaded, x-ray neon, blueprint, exploded, retro pixel, cyberpunk, isometric, dll.) beserta perubahan kode yang dibutuhkan. |
+| `skill/DAFTAR-MESIN.md` | Katalog mesin per bidang (alat berat pertambangan, pertanian, perkakas konvensional, manufaktur, perkebunan, rumah tangga, medis, lingkungan) dengan bagian yang digambar dan gerakan kunci. |
 | `skill/CARA-MENYALIN.md` | Cara menyalin skill ke AI Anda (Claude, ChatGPT, Gemini, dll.) |
 | `skill-kerja/SKILL.md` | Skill cara kerja AI: baca repo tuntas, kerjakan sampai selesai, verifikasi, belajar mandiri |
 | `skill-kerja/PELAJARAN.md` | Catatan pelajaran dari proyek ini; dibaca sebelum mulai, ditambah setelah selesai |
@@ -41,11 +42,12 @@ Kirim ke AI Anda:
 Baca https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/SKILL.md
 dan https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/VARIAN.md
 dan https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/GAYA.md
+dan https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/DAFTAR-MESIN.md
 lalu ikuti resepnya untuk membuat video "cara kerja ..." potret 9:16.
 Gaya yang saya pilih: <nama gaya dari GAYA.md, mis. X-Ray / Transparent Neon>.
 ```
 
-Ganti `cara kerja ...` dengan topik Anda; untuk topik lain, yang perlu diganti hanya `STEPS`, `STROKES`, `CHAPTER_TAGS`, dan daftar komponen. Daftar gaya visual ada di [`skill/GAYA.md`](skill/GAYA.md), varian mesin di [`skill/VARIAN.md`](skill/VARIAN.md), dan cara menyalin untuk tiap AI ada di [`skill/CARA-MENYALIN.md`](skill/CARA-MENYALIN.md).
+Ganti `cara kerja ...` dengan topik Anda; untuk topik lain, yang perlu diganti hanya `STEPS`, `STROKES`, `CHAPTER_TAGS`, dan daftar komponen. Daftar gaya visual ada di [`skill/GAYA.md`](skill/GAYA.md), varian mesin di [`skill/VARIAN.md`](skill/VARIAN.md), katalog mesin per bidang di [`skill/DAFTAR-MESIN.md`](skill/DAFTAR-MESIN.md), dan cara menyalin untuk tiap AI ada di [`skill/CARA-MENYALIN.md`](skill/CARA-MENYALIN.md).
 
 ## Catatan
 
