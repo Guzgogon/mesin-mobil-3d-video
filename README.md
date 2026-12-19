@@ -10,11 +10,13 @@ Video animasi 3D prosedural **"BUILD A CAR ENGINE FROM SCRATCH"** — 40 detik, 
 | File | Isi |
 |---|---|
 | `index.html` | Kanvas + tombol Ulangi/Jeda/Rekam + kartu hasil |
+| `xray-2tak.html` + `xray-2tak.js` | Contoh kedua: mesin motor 2-tak gaya x-ray neon, 5 detik |
 | `main.js` | Scene, material toon, 13 komponen mesin, kinematika, overlay, perekaman |
 | `server.js` + `Dockerfile` | Opsional: simpan video di memori dan beri link unduh (butuh hosting yang menjalankan Node) |
 | `TUTORIAL.md` | Bedah video referensi + tutorial membuatnya |
 | `skill/SKILL.md` | **Resep final** untuk AI — semua angka agar hasilnya bisa diulang |
 | `skill/VARIAN.md` | Resep semua keluarga mesin: motor, mobil, 2-tak, diesel, Wankel, V/boxer/radial, listrik, jet, uap, roket, gearbox, baterai, dst. |
+| `skill/GAYA.md` | 15 pilihan gaya visual (cel-shaded, x-ray neon, blueprint, exploded, retro pixel, cyberpunk, isometric, dll.) beserta perubahan kode yang dibutuhkan. |
 | `skill/CARA-MENYALIN.md` | Cara menyalin skill ke AI Anda (Claude, ChatGPT, Gemini, dll.) |
 | `skill-kerja/SKILL.md` | Skill cara kerja AI: baca repo tuntas, kerjakan sampai selesai, verifikasi, belajar mandiri |
 | `skill-kerja/PELAJARAN.md` | Catatan pelajaran dari proyek ini; dibaca sebelum mulai, ditambah setelah selesai |

@@ -74,7 +74,7 @@ Kemiringan bank: `bank.rotation.x = β` (V kiri `+V/2`, kanan `−V/2`; radial s
 
 Kalau memakai rumus 3D ini, buang `PHASE`/`CYCLE0` dari `update()` dan pakai `cycle` untuk klep/busi; `theta_fire[i]` dipakai untuk busi (`firing` saat `cycle` dekat 0.5 — atau langsung `theta` dalam `[theta_fire, theta_fire + 0.06·4π]`).
 
-## 4. Daftar keluarga + angka kuncinya
+## 4. Daftar keluarga + angka kuncinya (diperluas)
 
 | Keluarga | Siklus | Bagian yang digambar | Perbedaan utama |
 |---|---|---|---|
@@ -85,6 +85,9 @@ Kalau memakai rumus 3D ini, buang `PHASE`/`CYCLE0` dari `update()` dan pakai `cy
 | Radial | 4π | pusat engkol, N silinder bintang, master rod + link rod | satu pin; β = 2πk/N |
 | V | 4π | 2 bank miring, pin bersama | β = ±V/2 |
 | Boxer | 4π | 2/4/6 silinder mendatar ±π/2 | pin 180° terpisah |
+| Opposed-piston | 4π | dua piston saling berhadapan dalam satu silinder, dua engkol | tidak ada kepala silinder; dua piston bertemu di tengah |
+| Atkinson / Miller | 4π | sama seperti 4-tak tapi timing klep berbeda (late intake valve closing) | siklus lebih efisien, power stroke lebih panjang |
+| Stirling | – | dua piston (power + displacer), regenerator, sumber panas & pendingin | siklus tertutup, tidak ada pembakaran di dalam silinder |
 | Motor listrik (BLDC) | – | stator coil, rotor magnet, baterai, inverter, kabel | tanpa engkol/klep; rotor berputar ω tetap |
 | Turbin gas / jet | – | inlet, kompresor (fan/blade), ruang bakar, turbin, nozzle, poros | blade berputar; partikel udara & gas |
 | Mesin uap | – | boiler, silinder, piston, klep geser + eksentrik, flywheel, roda | klep geser maju-mundur, uap putih |
@@ -94,6 +97,10 @@ Kalau memakai rumus 3D ini, buang `PHASE`/`CYCLE0` dari `update()` dan pakai `cy
 | CVT / rantai | – | pulley primer + sekunder + belt karet (CVT), atau rantai + 2 sprocket | belt/rantai bergerak, pulley berubah jarak; bukan roda gigi |
 | Baterai lithium | – | anoda, katoda, separator, ion Li⁺ | partikel ion bolak-balik saat cas/nyala |
 | Turbocharger | – | kompresor, turbin, poros, wastegate | turbin diputar gas buang, kompresor menghisap |
+| Hydraulic motor | – | rotor dengan vane atau piston, saluran oli bertekanan | digerakkan oleh tekanan fluida |
+| Mechanical watch | – | mainspring, balance wheel, escapement, gear train, hands | osilasi balance wheel mengatur waktu |
+| Sewing machine | – | needle bar, shuttle/hook, feed dog, tension assembly | gerakan naik-turun jarum + putaran shuttle |
+| Typewriter | – | key, typebar, ribbon, platen, escapement | mekanisme huruf dan spasi |
 
 ## 5. Sepeda motor (semua jenis)
 
