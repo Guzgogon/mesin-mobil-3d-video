@@ -2,7 +2,7 @@
 
 File ini berisi **15 gaya visual** yang bisa dipilih AI Anda saat membuat video. Setiap gaya punya deskripsi singkat + perubahan kode utama yang perlu dilakukan (material, background, lighting, overlay, kamera).
 
-**Angka konkret untuk tiap gaya ada di [resep/09-gaya-parameter.md](resep/09-gaya-parameter.md)** — warna hex, opacity, ukuran garis, cahaya, dan overlay siap salin.
+**Kode siap salin + angka untuk tiap gaya ada di [resep/09-gaya-parameter.md](resep/09-gaya-parameter.md)** — material, outline, lampu, kamera, grid, dekorasi, dan overlay. Contoh yang bisa dijalankan: [`gaya-demo.html`](../../gaya-demo.html) (15 gaya, 5 detik, banding A/B).
 
 Gunakan bersama `SKILL.md` + `VARIAN.md`. Ganti bagian material, scene.background, dan overlay sesuai gaya yang dipilih.
 

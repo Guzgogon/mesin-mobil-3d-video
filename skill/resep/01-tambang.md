@@ -5,12 +5,26 @@ Konvensi dan notasi: baca [00-KERANGKA.md](00-KERANGKA.md). Semua mesin di bawah
 ---
 
 ### T-01 · Excavator hidrolik
-cam r16·el.22·ty2.1 | bbox 5.2×4.6×2.6
-P: trackL trackR box(3.4,.5,.7)@(0,.25,±1.0) dark; frame box(2.4,.35,1.6)@(-.2,.72,0) steel; slew cylY(.85,.2)@(-.2,.95,0) gold; house box(2.2,1.0,1.5)@(-.3,1.52,0) gold [pivot]; cab box(1.0,.95,.9)@(-1.1,1.65,.5) blue [dari:house]; counterweight box(.8,1.0,1.4)@(-1.75,1.5,0) woodDeep [dari:house]; boom box(2.6,.32,.34)@(1.15,2.35,0) gold rz18 [pivot]; stick box(1.8,.28,.3)@(2.35,3.05,0) gold rz-62 [dari:boom]; bucket box(.95,.85,.85)@(3.3,3.0,0) red [dari:stick]; cylBoom cylY(.13,1.5)@(.5,1.4,0) white [pivot]; cylStick cylY(.11,1.3)@(2.0,2.6,0) white [pivot]; cylBucket cylY(.09,.9)@(2.9,2.9,0) white [pivot]; pile box(3.0,.6,2.2)@(3.2,.3,0) woodD
-G: slew=θ*.5; house.rotation.y=slew; boom.rotation.z=.30*Math.sin(slew+.4)-.10; stick.rotation.z=-1.08+.45*Math.sin(slew-.5); bucket.rotation.z=-.2+.8*Math.sin(slew-1.2); cyl: quaternion dari (A→B), panjang=cylLen(A,B)
+cam r16·el.22·ty2.1 | bbox 5.6×4.8×2.6
+P: trackL trackR box(3.4,.5,.7)@(0,.25,±1.0) dark; frame box(2.4,.35,1.6)@(-.2,.72,0) steel; slew cylY(.85,.2)@(-.2,.95,0) gold
+   house box(2.2,1.0,1.5)@(-.3,1.52,0) gold [pivot]
+   cab box(1.0,.95,.9)@(-1.05,1.75,.45) blue [dari:house]; counterweight box(.8,1.0,1.4)@(-1.75,1.5,0) woodDeep [dari:house]
+   boom box(2.6,.32,.34)@(1.615,2.695,0) gold rz35 [dari:house] [pivot:-1.3,0,0]
+   stick box(1.8,.28,.3)@(3.06,2.625,0) gold rz-100 [dari:boom] [pivot:-.9,0,0]
+   bucket box(.95,.85,.85)@(3.79,1.6,0) red [dari:stick] [pivot:-.45,.25,0]
+   cylBoom cylY(.13,1)@(0,0,0) white [hyd]      // A (0.15,1.05,0) frame → B (1.73,2.53,0) boom
+   cylStick cylY(.11,1)@(0,0,0) white [hyd]     // A (1.85,3.06,0) boom  → B (2.98,3.14,0) stick
+   cylBucket cylY(.09,1)@(0,0,0) white [hyd]    // A (3.36,2.32,0) stick → B (3.49,1.85,0) bucket
+   pile box(3.0,.6,2.2)@(4.2,.3,0) woodD
+G: slew = θ*.5; house.rotation.y = slew
+   boom.rotation.z   =  0.611 + 0.20*(Math.sin(slew+0.4) - Math.sin(0.4))
+   stick.rotation.z  = -1.745 + 0.35*(Math.sin(slew-0.5) - Math.sin(-0.5))
+   bucket.rotation.z =  1.134 + 0.70*(Math.sin(slew-1.2) - Math.sin(-1.2))
+   // hidrolik: attachPoint(induk, wx,wy,wz) → applyMatrix4(induk.matrixWorld) → hydraulic() (helper 9–10)
+   // track: 14 link box(.22,.12,.7) per sisi, u = linkU(i,14,7,1.0,θ)
 S: TRACK & FRAME → SLEW RING → HOUSE & CAB → BOOM → STICK → BUCKET → HYDRAULIC CYLINDERS
 K: TRACK DRIVE → SLEW → LIFT → DIG → DUMP
-V: θ=π: bucket.z≈3.3±.4; boom.z∈[.1,.6]; tidak ada part y<0
+V: θ=0 pusat boom ≈ (1.62,2.70), stick ≈ (3.06,2.63), bucket ≈ (3.79,1.60) (tol .05); bucket.y ≥ .9; tidak ada part y<0
 
 ### T-02 · Bulldozer
 cam r15·el.20·ty1.4 | bbox 4.8×2.4×2.7
