@@ -545,7 +545,115 @@ function thermoColor(u) { // u 0..1 → ungu → merah → kuning
 | 25 | `powerpath` | Emissive per tahap ±0.8 dtk: penggerak → transmisi → keluaran; casing redup |
 | 26 | `doc` | PBR bengkel + ACES + `applyEnv('room')`; bevel 0.5%; oil tipis di sambungan; tanpa outline; kamera mendorong pelan ke sambungan aktif |
 
-## 3. Yang perlu diterapkan di luar objek (ringkas)
+## 2c. Protokol wajib penerapan gaya 16–26 (salin sebelum membuat mesin)
+
+Muse **tidak boleh hanya menyalin nama `fx`**. Terapkan urutan berikut setelah renderer, scene, kamera, dan semua mesh dibuat. Ini adalah kontrak implementasi: setiap gaya harus melewati `applyStyleRuntime()` dan `updateStyleFx()` pada setiap frame.
+
+```js
+function applyStyleRuntime(renderer, scene, style) {
+  renderer.localClippingEnabled = style.fx === 'cutaway';
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  if ([16, 22, 26].includes(style.id)) {
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1;
+    applyEnv(renderer, scene, style); // wajib untuk 16/22/26
+  } else {
+    renderer.toneMapping = THREE.NoToneMapping;
+  }
+  if (style.shadows === 'soft') renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  else if (style.shadows === 'hard') renderer.shadowMap.type = THREE.BasicShadowMap;
+}
+
+function makeStyleMaterial(style, role, grad, opts = {}) {
+  const mat = makeMaterial(style, role, grad, opts);
+  if (style.id === 17 && opts.casing) {
+    mat.clippingPlanes = [new THREE.Plane(new THREE.Vector3(1, 0, 0), 0.15)];
+    mat.clipIntersection = false;
+  }
+  if (style.id === 26 && opts.oilyJoint) {
+    mat.color.multiplyScalar(0.42); mat.metalness = 0.55; mat.roughness = 0.18;
+  }
+  return mat;
+}
+
+function addStyleFx(scene, style, parts, engineRoot) {
+  const fx = { style, parts, engineRoot, hatch: [], labels: [] };
+  if (style.id === 17) { // bidang penampang berarsir, hanya di casing
+    fx.cutPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0.15);
+    fx.section = new THREE.Group(); engineRoot.add(fx.section);
+    fx.section.userData.cutaway = true;
+  }
+  if (style.id === 19) fx.hatchTexture = makeHatchTexture(512, '#30241f', '#e8d8b6');
+  if (style.id === 20) fx.paperShadow = makeContactShadowTexture();
+  if (style.id === 21) fx.legend = 'SIMULASI';
+  if (style.id === 24) fx.halftone = makeHalftoneTexture(256, '#202346');
+  if (style.id === 25) fx.path = parts.filter(p => p.userData.powerRole).sort((a,b) =>
+    (a.userData.powerOrder ?? 0) - (b.userData.powerOrder ?? 0));
+  if (style.id === 26) fx.oil = parts.filter(p => p.userData.oilyJoint);
+  return fx;
+}
+
+function updateStyleFx(fx, t, phase, ctx, W, H) {
+  const id = fx.style.id;
+  if (id === 17) updateCutaway(fx, t);
+  if (id === 19) updateHatch(fx, t);
+  if (id === 20) updatePaperLayers(fx, t);
+  if (id === 21) updateThermo(fx, phase);
+  if (id === 23) fx.poseT = phase < 0.45 ? Math.floor(t * 12) / 12 : t;
+  if (id === 24) drawHalftone(ctx, fx.halftone, W, H);
+  if (id === 25) updatePowerPath(fx.path, t);
+  if (id === 26) updateDocumentary(fx, t);
+}
+
+function makeHatchTexture(size, ink, paper) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'); x.fillStyle = paper; x.fillRect(0, 0, size, size);
+  x.strokeStyle = ink; x.globalAlpha = 0.22; x.lineWidth = 2;
+  for (let i = -size; i < size * 2; i += 12) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + size, size); x.stroke(); x.beginPath(); x.moveTo(i + size, 0); x.lineTo(i, size); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(3, 3); return t;
+}
+function makeContactShadowTexture() { return makeHatchTexture(128, '#5c4a38', '#00000000'); }
+function makeHalftoneTexture(size, color) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d');
+  x.fillStyle = color; for (let y = 0; y < size; y += 10) for (let z = 0; z < size; z += 10) { x.beginPath(); x.arc(z + 5, y + 5, 2, 0, Math.PI * 2); x.fill(); }
+  return new THREE.CanvasTexture(c);
+}
+function updateCutaway(fx) { for (const p of fx.parts) if (!p.userData.casing) p.material.clippingPlanes = []; }
+function updateHatch(fx) { for (const p of fx.parts) if (p.material.map) p.material.map.offset.x = 0.02; }
+function updatePaperLayers(fx, t) { for (const p of fx.parts) p.material.emissive?.set?.(0x000000); }
+function updateThermo(fx, phase) { for (const p of fx.parts) if (p.userData.thermal) p.material.color.copy(thermoColor(p.userData.thermal(phase))); }
+function drawHalftone(ctx, texture, W, H) { ctx.save(); ctx.globalAlpha = 0.12; ctx.fillStyle = ctx.createPattern(texture.image, 'repeat'); ctx.fillRect(0, 64, W, H - 128); ctx.restore(); }
+function updatePowerPath(path, t) { path.forEach((p, i) => { const on = (t % 2.4) > i * 0.8 && (t % 2.4) < i * 0.8 + 0.8; p.material.emissive?.set?.(on ? 0xffaa25 : 0x000000); }); }
+function updateDocumentary(fx, t) { fx.oil.forEach(p => { p.material.roughness = 0.16; }); }
+```
+
+**Urutan pemakaian yang tidak boleh diubah:**
+
+1. Buat renderer dengan `preserveDrawingBuffer: true`.
+2. Buat scene, kamera, environment, dan semua mesh.
+3. Tandai mesh: `casing`, `powerRole` + `powerOrder`, `thermal`, atau `oilyJoint` sesuai kebutuhan.
+4. Buat material melalui `makeStyleMaterial()`, bukan langsung `new MeshStandardMaterial()`.
+5. Panggil `applyStyleRuntime(renderer, scene, style)` sekali setelah scene selesai.
+6. Panggil `const styleFx = addStyleFx(scene, style, parts, engineRoot)` sekali.
+7. Di loop frame: jalankan kinematika `G:` → `updateStyleFx(styleFx, t, phase, ctx, W, H)` → render WebGL → `drawOverlay()`.
+8. Verifikasi `style.id`, `renderer.toneMapping`, `scene.environment !== null` untuk 16/22/26, serta efek `fx` yang sesuai.
+
+### Checklist khusus sebelum Muse menyatakan selesai
+
+- [ ] Gaya 16: `MeshStandardMaterial`, PMREM/RoomEnvironment, ACES, metalness/roughness per role, bevel, tanpa outline.
+- [ ] Gaya 17: clipping hanya casing; part internal tidak ikut terpotong; bidang penampang berarsir.
+- [ ] Gaya 18: FOV 22° dan elevasi 32°; properti jauh tidak mengaburkan mesin.
+- [ ] Gaya 19: hatch terikat UV, dua arah 45°, bukan sekadar filter layar.
+- [ ] Gaya 20: part memiliki extrude tipis, tepi putih, dan contact shadow.
+- [ ] Gaya 21: warna mengikuti `phase`, legenda **SIMULASI**, tidak mengklaim suhu sensor.
+- [ ] Gaya 22: environment strip aktif; krom `.96/.17`; hanya part aktif berwarna aksen.
+- [ ] Gaya 23: perakitan memakai `floor(t*12)/12`; babak kerja kontinu.
+- [ ] Gaya 24: halftone hanya pada bayangan; teks digambar paling akhir.
+- [ ] Gaya 25: `powerRole` dan `powerOrder` ada; pulsa 0.8 detik berjalan berurutan.
+- [ ] Gaya 26: PBR bengkel, ACES, PMREM, tekstur/bump, bevel, oli hanya pada sambungan, tanpa outline.
+- [ ] Semua gaya: render tidak blank, `__engine(10/19/30)` tetap bekerja, label tidak menutup part, dan rekaman mengambil kanvas final.
+
+
 
 | Bagian | Nilai |
 |---|---|

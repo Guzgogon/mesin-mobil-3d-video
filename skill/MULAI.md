@@ -53,14 +53,15 @@ Tahap 2 — Rencana (tulis 1–5 baris, lalu langsung kerjakan):
 
 Tahap 3 — Tulis kode sesuai resep:
 - Kanvas 720x1280, satu kanvas: renderer -> ctx.drawImage -> overlay; preserveDrawingBuffer true.
-- Material & render mengikuti nomor GAYA (resep/09-gaya-parameter.md): gaya 1–15 memakai
-  toon/Lambert/xray + NoToneMapping; gaya 16, 22, 26 memakai MeshStandardMaterial + ACES +
-  PMREM; gaya 21 thermal. Jangan mencampur resep antar-gaya.
+- Render mengikuti gaya yang dipilih; jangan paksa NoToneMapping untuk semua gaya. Gaya 16,
+  22, 26 wajib Standard PBR + PMREM/RoomEnvironment + ACES. Gaya 17–25 harus menuntaskan
+  efek khususnya memakai helper dan checklist di `resep/09-gaya-parameter.md` bagian 2c.
+  Jika satu efek tidak dapat berjalan, perbaiki atau nyatakan jelas sebagai belum selesai.
 - Part mesin semua dari resep/<BIDANG>.md; minimal 36 langkah perakitan
   (resep/10-part-tambahan.md); tiap part punya posisi @(x,y,z), ukuran, warna, gerakan G:.
 - Kotak label komponen acak (kiri/kanan/atas/bawah), TIDAK menutupi part yang sedang
   dipasang; subtitle di bawah; judul mengecil setelah 3.4 dtk.
-- Gaya sesuai nomor GAYA: salin nilai dari resep/09-gaya-parameter.md, jangan mengarang.
+- Setelah material dibuat, jalankan **Protokol Wajib** di `resep/09-gaya-parameter.md` bagian 2c: `applyStyleRuntime()` → `addStyleFx()` → `updateStyleFx()` di setiap frame. Jangan hanya menyalin nama `fx`. Checklist 16–26 harus dilaporkan satu per satu.
 - Latar sesuai nomor LATAR dan alas sesuai kode ALAS dari PANGGUNG.md; fog, grid, floor,
   cahaya, kamera, properti.
 - Subtitle + label + judul digambar ke kanvas yang sama supaya ikut terekam.
@@ -72,7 +73,7 @@ Tahap 4 — Verifikasi sendiri:
 - Panggil publish_preview; baca error yang dikembalikan; perbaiki; ulangi sampai sukses.
 - Cek window.__engine(19) (dan 10 / 30) sampai hasilnya masuk akal: part masuk, tidak
   menumpuk, tidak melayang. Tulis angka yang gagal dicek, jangan mengklaim sudah dicek.
-- Baca PELAJARAN.md; jangan ulangi kesalahan yang sudah tercatat di sana.
+- Baca `skill-kerja/PELAJARAN.md`; jangan ulangi kesalahan tercatat. Jika protokol 2c bertentangan dengan implementasi yang dipilih, jelaskan perbedaan dan gunakan implementasi yang benar secara visual/fungsional.
 
 Tahap 5 — Perbaikan (maks 3 putaran):
 - Kalau ada part melayang, menumpuk, atau subtitle menutupi part: perbaiki sendiri
