@@ -17,7 +17,8 @@ TOPIK: cara kerja <NAMA MESIN>
 BIDANG: <01-tambang / 02-pertanian / 03-perkakas / 04-manufaktur / 05-perkebunan /
          06-rumahtangga / 07-medis / 08-lingkungan>
 NOMOR ENTRI: <mis. T-01; kosongkan = muse pilih yang paling dekat>
-GAYA: <1–25; kosongkan = 1 Cel-Shaded>
+GAYA: <1–26; kosongkan = 1 Cel-Shaded>
+26 Dokumenter Mekanik Realistis — tampilkan mesin seperti direkam langsung di bengkel, bukan produk baru yang dipoles (16). Jika GAYA=26, gunakan Three.js MeshStandardMaterial dengan pasangan metalness/roughness: besi cor #595E61 .86/.68, baja bubut #B5B8BB .95/.29, cat industri #D99121 .03/.44, karet #252629 0/.84. Tambahkan guratan konsentris pada muka bubut, tekstur halus pada coran, lapisan oli tipis hanya di sambungan bergerak. Kunci tekstur ke UV, bevel tepi 0.5% dari sisi terpendek. Gunakan refleksi lingkungan PMREM, cahaya lebar dari samping seperti jendela bengkel, pengisi 1/3 kekuatan utama, bayangan kontak lembut, ACESFilmicToneMapping exposure 1 dan keluaran sRGB. Kamera perspektif FOV vertikal 32°, dorong perlahan ke sambungan aktif saat terkunci lalu kembali ke tampilan utuh. Jaga kedua permukaan yang bertemu tetap tajam; tanpa outline, neon atau goyangan. Pertahankan label bebas tumpang tindih dan subtitle di bawah. Cek baut, karet dan coran terlihat berbeda tanpa sorotan putih berlebih. Contoh: gearbox, LATAR 18, ALAS H.
 LATAR: <1–24; kosongkan = 1 Studio Ungu>
 ALAS: <A–J; kosongkan = rekomendasi latar>
 
