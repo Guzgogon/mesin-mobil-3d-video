@@ -1,8 +1,8 @@
 # Daftar Gaya Video 3D Prosedural
 
-File ini berisi **15 gaya visual** yang bisa dipilih AI Anda saat membuat video. Setiap gaya punya deskripsi singkat + perubahan kode utama yang perlu dilakukan (material, background, lighting, overlay, kamera).
+File ini adalah **katalog resmi 26 gaya visual** yang bisa dipilih AI Anda saat membuat video. Setiap gaya punya deskripsi singkat + perubahan kode utama yang perlu dilakukan (material, background, lighting, overlay, kamera). Nomor gaya sama di `GAYA.md`, `resep/09-gaya-parameter.md`, dan `MULAI.md`.
 
-**Kode siap salin + angka untuk tiap gaya ada di [resep/09-gaya-parameter.md](resep/09-gaya-parameter.md)** — material, outline, lampu, kamera, grid, dekorasi, dan overlay. Contoh yang bisa dijalankan: [`gaya-demo.html`](../../gaya-demo.html) (15 gaya, 5 detik, banding A/B).
+**Kode siap salin + angka untuk tiap gaya ada di [resep/09-gaya-parameter.md](resep/09-gaya-parameter.md)** — material, outline, lampu, kamera, grid, dekorasi, dan overlay. Contoh yang bisa dijalankan: [`gaya-demo.html`](../gaya-demo.html) (gaya 1–15, 5 detik, banding A/B) dan [`studio.html`](../studio.html) (gaya 16–26 + latar 15–24 + alas E–J, 5 detik).
 
 Gunakan bersama `SKILL.md` + `VARIAN.md`. Ganti bagian material, scene.background, dan overlay sesuai gaya yang dipilih.
 
@@ -189,6 +189,98 @@ Gunakan bersama `SKILL.md` + `VARIAN.md`. Ganti bagian material, scene.backgroun
 - Tambah sedikit wobble pada garis (opsional)
 
 **Prompt contoh**: "gaya educational whiteboard, seperti papan tulis"
+
+---
+
+## 16. Studio Otomotif PBR
+**Deskripsi**: Render produk otomotif: bodi logam mengilap, karet matte, refleksi lingkungan studio, dua softbox. Mesin tampak baru dan bersih.
+**Perubahan utama**:
+- `MeshStandardMaterial`; logam `metalness .88`, `roughness .29`; karet `metalness .02`, `roughness .82`
+- `PMREMGenerator` + `RoomEnvironment` sebagai `scene.environment`; `ACESFilmicToneMapping`, exposure 1
+- Tanpa outline; bevel tepi tipis; key softbox kiri-atas + rim kanan
+- Palet: baja `#9ba7b1`, aksen oranye `#ff681e`, karet `#1d2024`
+
+## 17. Potongan Ensiklopedia
+**Deskripsi**: Seperti ilustrasi buku teknik: sebagian casing dipotong agar bagian dalam terlihat, bidang potong diberi arsir 45°.
+**Perubahan utama**:
+- `renderer.localClippingEnabled = true`; `clippingPlanes` hanya pada casing, bukan part yang bergerak
+- Tutup penampang memakai bidang dengan tekstur garis diagonal 45°
+- Palet: gading `#f6eddc`, garis/aksen merah `#c43131`, arsir cokelat muda
+- Material `standard` matte; garis tepi tipis; latar kertas terang
+
+## 18. Diorama Miniatur
+**Deskripsi**: Mesin tampak seperti model diorama mini dengan warna pastel, bayangan lembut, dan latar seperti papan model.
+**Perubahan utama**:
+- Kamera perspektif FOV 22°, elevasi 32°; kedalaman dangkal
+- `MeshStandardMaterial` matte; palet mint `#84c8b1` dan kuning `#ffc34a`; tanpa outline
+- Bayangan lembut `PCFSoftShadowMap`; properti jauh dikaburkan (bokeh sederhana via opacity/fog)
+- Cahaya besar dari atas-kiri; lantai alas model
+
+## 19. Ukiran Tinta
+**Deskripsi**: Mesin digambar seperti ukiran tinta di kertas tua: garis arsiran silang mengikuti bayangan.
+**Perubahan utama**:
+- Tekstur arsiran silang 45° dan −45° terikat UV; kerapatan bertambah di area gelap
+- Palet kertas `#e8d8b6`, tinta `#30241f`; material matte tanpa metalness
+- Outline tipis; cahaya datar; kamera sedikit miring
+- Arsiran harus mengikuti permukaan, bukan overlay layar
+
+## 20. Kertas Berlapis
+**Deskripsi**: Seperti seni kertas berlapis: siluet tipis berlapis dengan tepi putih dan bayangan kontak, terasa dua dimensi tetapi bervolume.
+**Perubahan utama**:
+- Bentuk extruded tipis; tiap lapisan punya tepi putih `#ffffff` atau krem `#f8ebcf`
+- Palet krem `#f8ebcf`, biru `#23699c`; material matte
+- Kamera hampir frontal (elevasi rendah), pertahankan kedalaman sambungan
+- Bayangan kontak dipasang di bawah tiap lapisan
+
+## 21. Termografi Ilustratif
+**Deskripsi**: Warna panas palsu berdasarkan fase kerja mesin (hisap dingin, kompresi hangat, bakar panas). Bukan pengukuran suhu nyata.
+**Perubahan utama**:
+- Palet skala: ungu `#250f54` → merah `#f54836` → kuning `#ffe875`
+- Warna permukaan mengikuti fase siklus/fungsi part, bukan suhu sensor
+- Legenda wajib bertuliskan **"SIMULASI"** dan tanpa angka derajat
+- Material emissive; latar gelap; glow terkendali
+
+## 22. Krom Monokrom
+**Deskripsi**: Semua logam krom/perak monokrom, hanya komponen aktif yang menyala dengan satu warna aksen.
+**Perubahan utama**:
+- `MeshStandardMaterial`; krom `metalness .96`, `roughness .17`; lingkungan strip putih memanjang
+- Palet grafit `#24262a`, perak `#dee3e9`; aksen aktif `#f8a620`
+- Outline tipis gelap; latar abu gelap; sorotan panjang di tepi
+- Aksen hanya pada part yang sedang bergerak/aktif
+
+## 23. Stop Motion Bengkel
+**Deskripsi**: Perakitan terlihat seperti animasi stop motion: pose berubah 12 kali per detik, lalu kembali halus saat mesin bekerja.
+**Perubahan utama**:
+- Saat merakit: kuantisasi pose `floor(t * 12) / 12`; jangan interpolasi halus
+- Saat mesin bekerja: kembali ke waktu kontinu
+- Material matte bertekstur halus; palet oker `#d99a43`, biru `#344657`
+- Cahaya bengkel hangat; sedikit getar posisi tiap frame (deterministik)
+
+## 24. Komik Halftone
+**Deskripsi**: Warna komik kontras dengan bayangan berupa raster titik, seperti cetakan komik.
+**Perubahan utama**:
+- Toon 2 tingkat; palet nila `#202346`, merah `#e74a42`, kertas hangat
+- Raster titik 5 px hanya di area bayangan (dipasang di shader/material atau overlay terbatas)
+- Teks dan label digambar **sesudah** efek raster agar tetap tajam
+- Outline hitam tebal sedang; latar cerah
+
+## 25. Jalur Tenaga
+**Deskripsi**: Menyoroti alur tenaga: casing redup, bagian penggerak menyala, lalu keluaran menyala, satu per satu sesuai hubungan fisik.
+**Perubahan utama**:
+- Palet casing `#394553`, penggerak `#ffaa25`, keluaran `#28d8c3`
+- Pulsa emissive ±0.8 detik per tahap; hanya tahap aktif yang menyala
+- Urutan sesuai jalur nyata: poros engkol → roda gigi/transmisi → aktuator
+- Material dasar toon/standard gelap; latar gelap; grid tenaga opsional
+
+## 26. Dokumenter Mekanik Realistis
+**Deskripsi**: Mesin terlihat seperti direkam di bengkel sungguhan: besi cor, baja bubut, cat industri, karet, oli tipis di sambungan; pencahayaan alami dan kamera sinematik.
+**Perubahan utama**:
+- `MeshStandardMaterial`; besi cor `#595e61` (`metalness .86`, `roughness .68`), baja bubut `#b5b8bb` (`.95/.29`), cat industri `#d99121` (`.03/.44`), karet `#252629` (`0/.84`)
+- Tekstur guratan konsentris di muka bubut, tekstur halus di coran, oli tipis hanya di sambungan bergerak; bevel tepi ±0.5% sisi terpendek
+- `PMREM` + `RoomEnvironment`; `ACESFilmicToneMapping`, exposure 1, keluaran sRGB
+- Cahaya lebar dari samping seperti jendela bengkel; pengisi ⅓ kekuatan utama; bayangan kontak lembut
+- Kamera perspektif FOV vertikal 32°; dorong perlahan ke sambungan aktif saat terkunci, lalu kembali ke tampilan utuh
+- Tanpa outline, neon, atau goyangan; label tetap bebas tumpang tindih dan subtitle tetap di bawah
 
 ---
 

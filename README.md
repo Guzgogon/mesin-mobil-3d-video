@@ -13,17 +13,18 @@ Video animasi 3D prosedural **"BUILD A CAR ENGINE FROM SCRATCH"** — 40 detik, 
 | `xray-2tak.html` + `xray-2tak.js` | Contoh kedua: mesin motor 2-tak gaya x-ray neon, 5 detik |
 | `excavator.html` + `excavator.js` | Video excavator 56 detik: 50+ part mesin, bodi muncul, mesin masuk, excavator bekerja |
 | `excavator5.html` + `excavator5.js` | Contoh 5 detik: 40 part dirakit cepat, label acak tidak menutupi part |
+| `studio.html` | Demo render 5 detik: gaya 16–26, latar 15–24, alas E–J (bisa dipilih per gaya/latar/alas) |
 | `main.js` | Scene, material toon, 13 komponen mesin, kinematika, overlay, perekaman |
 | `server.js` + `Dockerfile` | Opsional: simpan video di memori dan beri link unduh (butuh hosting yang menjalankan Node) |
 | `TUTORIAL.md` | Bedah video referensi + tutorial membuatnya |
 | `skill/SKILL.md` | **Resep final** untuk AI — semua angka agar hasilnya bisa diulang |
 | `skill/VARIAN.md` | Resep semua keluarga mesin: motor, mobil, 2-tak, diesel, Wankel, V/boxer/radial, listrik, jet, uap, roket, gearbox, baterai, dst. |
-| `skill/GAYA.md` | 15 pilihan gaya visual (cel-shaded, x-ray neon, blueprint, exploded, retro pixel, cyberpunk, isometric, dll.) beserta perubahan kode yang dibutuhkan. |
+| `skill/GAYA.md` | **26 gaya visual** (cel-shaded, x-ray neon, blueprint, exploded, retro pixel, cyberpunk, isometric, PBR studio, potongan ensiklopedia, diorama, ukiran tinta, kertas berlapis, termografi, krom monokrom, stop motion, komik halftone, jalur tenaga, dokumenter mekanik realistis, dll.) beserta perubahan kode yang dibutuhkan. |
 | `skill/DAFTAR-MESIN.md` | Katalog mesin per bidang (alat berat pertambangan, pertanian, perkakas konvensional, manufaktur, perkebunan, rumah tangga, medis, lingkungan) dengan bagian yang digambar dan gerakan kunci. |
-| `skill/PANGGUNG.md` | 14 konsep latar & panggung video (studio ungu, bengkel kayu, kaca gelap, teater, hangar, lab, angkasa, bawah air, gurun, hutan, kota malam, tambang, museum, neon grid) dengan 4 model alas siap kode. |
+| `skill/PANGGUNG.md` | **24 konsep latar** & **10 model alas (A–J)** (studio ungu, bengkel kayu, kaca gelap, teater, hangar, lab, angkasa, bawah air, gurun, hutan, kota malam, tambang, museum, neon grid, cyclorama, pit balap, pelabuhan, bengkel kereta, sawah, tambang terbuka, ruang turbin, galeri marmer, tundra, dermaga) siap kode. |
 | `skill/INSTALASI.md` | Konsep babak ke-4: bodi mesin besar muncul, mesin masuk ke bay, lalu bodi bekerja (timeline 56 dtk, `engineRoot`/`bodyRoot`, skala, angka bay 16 mesin, kamera, overlay, cek). |
 | `skill/PROMPT-MUSE.md` | Kumpulan prompt siap pakai untuk muse: dasar, per gaya, per latar, instalasi, per bidang, versi bersih (tanpa tombol). |
-| `skill/resep/` | **Angka konkret untuk semua mesin**: `00-KERANGKA.md` (notasi & konvensi) + `01-tambang.md` … `08-lingkungan.md` (part, posisi, gerakan, langkah, cek) + `09-gaya-parameter.md` (kode 15 gaya visual) + `10-part-tambahan.md` (aturan perakitan padat + part pengisi). |
+| `skill/resep/` | **Angka konkret untuk semua mesin**: `00-KERANGKA.md` (notasi & konvensi) + `01-tambang.md` … `08-lingkungan.md` (part, posisi, gerakan, langkah, cek) + `09-gaya-parameter.md` (kode 26 gaya visual) + `10-part-tambahan.md` (aturan perakitan padat + part pengisi). |
 | `skill/CARA-MENYALIN.md` | Cara menyalin skill ke AI Anda (Claude, ChatGPT, Gemini, dll.) |
 | `skill/MULAI.md` | **Mode otomatis**: satu prompt, muse menjalankan semua tahap (baca → kerjakan → cek → lapor) sendiri |
 | `skill-kerja/SKILL.md` | Skill cara kerja AI: baca repo tuntas, kerjakan sampai selesai, verifikasi, belajar mandiri |

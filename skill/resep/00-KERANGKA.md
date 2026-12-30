@@ -13,7 +13,7 @@ Folder ini berisi **angka konkret** untuk setiap mesin di [DAFTAR-MESIN.md](../D
 | `06-rumahtangga.md` | 30 mesin rumah tangga |
 | `07-medis.md` | 27 mesin medis & kesehatan |
 | `08-lingkungan.md` | 26 mesin pengolahan lingkungan |
-| `09-gaya-parameter.md` | Kode + angka 15 gaya visual (siap salin) |
+| `09-gaya-parameter.md` | Kode + angka 26 gaya visual (siap salin) |
 | `10-part-tambahan.md` | Aturan perakitan padat (18–32 langkah) + daftar part pengisi per bidang |
 
 Total: **208 mesin** (20 + 18 + 24 + 35 + 28 + 30 + 27 + 26).

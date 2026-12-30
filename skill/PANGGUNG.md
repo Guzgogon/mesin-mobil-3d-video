@@ -1,6 +1,6 @@
 # Konsep Latar & Panggung Video
 
-Referensi lain untuk muse: ganti latar dan alas mesin tanpa mengubah resep mesin (`SKILL.md` + `resep/`). Setiap konsep berdiri sendiri: latar (`scene.background` + fog), lantai, grid, panggung/alas mesin, properti, cahaya, kamera, dan aksen overlay.
+Katalog resmi **24 konsep latar & panggung** dan **10 model alas (A–J)** untuk muse: ganti latar dan alas mesin tanpa mengubah resep mesin (`SKILL.md` + `resep/`). Setiap konsep berdiri sendiri: latar (`scene.background` + fog), lantai, grid, panggung/alas mesin, properti, cahaya, kamera, dan aksen overlay. Konsep 1–14 memakai alas A–D; konsep 15–24 memakai alas E–J.
 
 Cara pakai: pilih satu konsep, salin potongan `buildStage()`-nya menggantikan `buildEnvironment()`/lantai di `main.js`, lalu ganti warna overlay (`bar`, `border`, `accent`) supaya serasi. Kinematika tidak diubah.
 
@@ -21,7 +21,7 @@ Semua konsep tetap mematuhi: kanvas 720×1280, `preserveDrawingBuffer: true`, `r
 | Kamera | `cam` | `r`, `el`, `az`, `ty` |
 | Overlay | `ov` | `bar`, `border`, `accent`, dekorasi |
 
-**Model panggung** yang saya maksud = alas tempat mesin berdiri + lantai di sekitarnya + batas pandang (vignette/bingkai). Empat model dasar yang bisa dipakai di konsep mana pun:
+**Model panggung** yang saya maksud = alas tempat mesin berdiri + lantai di sekitarnya + batas pandang (vignette/bingkai). Sepuluh model dasar yang bisa dipakai di konsep mana pun (A–D ukuran tetap; E–J diskalakan dengan `D`, sisi terpanjang tapak mesin):
 
 ```js
 // A. Meja kerja kayu — alas persegi panjang, 4 kaki
@@ -48,6 +48,57 @@ mesh(box(4.5, 0.10, 3.3), M.steelD).position.y = -0.05;   // tutup tipis
 mesh(box(6.0, 0.25, 4.0), M.dark).position.y = -0.125;
 for (const x of [-2.6, 2.6]) mesh(box(0.14, 1.4, 0.14), M.steelD).position.set(x, 0.7, -1.7);
 mesh(box(5.4, 0.12, 0.14), M.steelD).position.set(0, 1.4, -1.7);
+
+// E–J memakai D = sisi terpanjang tapak mesin terakit (ukuran dunia).
+// Contoh: mesin 4 silinder D ≈ 6.4; excavator 1 silinder terskala D ≈ 3.2.
+// Semua alas dipusatkan di bawah tapak mesin, bukan di pivot engkol.
+// E. Cakram bertingkat — dua silinder + lis metal
+mesh(cylY(D * 0.82, 0.16, 48), M.steelD).position.y = -0.16;
+mesh(cylY(D * 0.76, 0.08, 48), M.gold).position.y = -0.04;
+mesh(cylY(D * 0.86, 0.05, 48), M.dark).position.y = -0.28;
+
+// F. Lift gunting — dek, dua pasang lengan X, kaki
+mesh(box(D * 1.4, 0.12, D * 1.2), M.steelD).position.y = -0.06;
+for (const z of [-D * 0.38, D * 0.38]) {
+  for (const s of [-1, 1]) {
+    const arm = mesh(box(D * 0.9, 0.10, 0.12), M.gold);
+    arm.position.set(0, -0.34, z); arm.rotation.z = s * 0.32;
+  }
+  mesh(box(D * 0.16, 0.12, 0.20), M.dark).position.set(0, -0.60, z);
+}
+
+// G. Pelat lapangan — beton, sudut baja, garis pengaman kuning
+mesh(box(D * 1.55, 0.18, D * 1.35), M.dark).position.y = -0.09;
+for (const x of [-1, 1]) for (const z of [-1, 1])
+  mesh(box(D * 0.14, 0.20, D * 0.14), M.steelD).position.set(x * D * 0.68, -0.08, z * D * 0.55);
+for (const z of [-1, 1]) {
+  const stripe = mesh(box(D * 1.35, 0.02, 0.10), M.gold);
+  stripe.position.set(0, 0.015, z * D * 0.55);
+}
+
+// H. Rel servis — dua balok baja + lima bantalan melintang + pelat dudukan
+for (const z of [-D * 0.32, D * 0.32])
+  mesh(box(D * 1.5, 0.18, 0.24), M.steelD).position.set(0, -0.09, z);
+for (let i = -2; i <= 2; i++) {
+  mesh(box(D * 0.12, 0.10, D * 0.9), M.dark).position.set(i * D * 0.28, -0.18, 0);
+}
+mesh(box(D * 1.25, 0.05, D * 0.82), M.steel).position.y = 0.0;
+
+// I. Kisi modular — rangka + 16 bilah sejajar + dua strip beban
+for (const x of [-D * 0.72, D * 0.72])
+  mesh(box(D * 0.10, 0.24, D * 1.3), M.steelD).position.set(x, -0.12, 0);
+for (const z of [-D * 0.65, D * 0.65])
+  mesh(box(D * 1.5, 0.20, D * 0.10), M.steelD).position.set(0, -0.10, z);
+for (let i = 0; i < 16; i++)
+  mesh(box(D * 1.36, 0.08, D * 0.055), M.steel).position.set(0, -0.02, (i - 7.5) * D * 0.077);
+for (const x of [-D * 0.42, D * 0.42])
+  mesh(box(D * 0.14, 0.04, D * 1.22), M.gold).position.set(x, 0.03, 0);
+
+// J. Podium heksagonal — prisma 6 sisi + sabuk cahaya
+mesh(cylY(D, 0.28, 6), M.dark).position.y = -0.14;
+const belt = mesh(cylY(D * 1.012, 0.035, 6), M.gold);
+belt.position.y = -0.04;
+belt.material = new THREE.MeshBasicMaterial({ color: 0x59d8ff });
 ```
 
 ---
@@ -248,6 +299,126 @@ cam r 21, el .24, ty 3.1
 ov: bar #06021a · border #ff2bd6 · accent #00e5ff · decor scan
 ```
 
+## 15. Studio Cyclorama
+Mood: studio produk bersih. Cocok untuk gaya 16, 20, 22, 26.
+```js
+BG 0xb9c1ca; FOG [45, 140];
+floor: plane(80,80) MeshStandardMaterial(0xb9c1ca, roughness .62) + dinding lengkung setengah silinder radius 28 (BackSide) untuk menyambung lantai tanpa garis horizon
+grid: tidak ada
+stage: E (cakram bertingkat)
+props: 2 softbox panel kotak emissive putih di kiri-atas (-6,7,2) & kanan (7,5,-6); 2 kaki lampu ramping
+light: Hemi(0xffffff,0xaab0b8,1.0) + Dir key(0xffffff,2.2 @ -6,10,6) + Dir rim(0xdcecff,1.4 @ 7,6,-7)
+cam r 21, el .18, ty 3.1
+ov: bar #aeb7c1 · border #323b46 · text #151b22 · accent #ff6840 · decor vignette tipis
+```
+## 16. Pit Balap
+Mood: garasi balap modern, berteknologi, kontras. Cocok untuk mobil, motor, mesin performa.
+```js
+BG 0x22262e; FOG [30, 90];
+floor: plane(60,60) MeshStandardMaterial(0x272a30, roughness .72)
+grid: tidak ada; ganti garis lantai: 2 strip putih box(30,0.02,0.08) & pita kotak merah-putih di depan
+stage: F (lift gunting)
+props: rangka pintu garasi (2 tiang + balok atas) di z -8; 4 lampu strip memanjang emissive 0xf2f8ff di langit-langit; 2 tumpukan ban di sisi
+light: Hemi(0xbfd4ff,0x15171d,.65) + Dir(0xffffff,1.8 @ -4,11,5) + Point(0xff5a35,18,18 @ 4,6,-3)
+cam r 20.5, el .20, ty 3.0
+ov: bar #171a20 · border #e04a35 · accent #ffb13c · decor vignette
+```
+## 17. Pelabuhan Fajar
+Mood: hangat, luas, industri logistik. Cocok untuk alat berat pelabuhan, dredge, crane, mesin kapal.
+```js
+BG 0xe5b18f; FOG [40, 130];
+floor: plane(70,40) beton 0x6f6c68 pada z 0..15; air plane(80,30) 0x4e7e8a (roughness .25) di z -20..-50
+grid: tidak ada
+stage: G (pelat lapangan)
+props: 12 kontainer bertumpuk (2–3 lapis) warna 0x5d707f, 0x9b5d47, 0x4f7a72 di kiri/kanan belakang; siluet crane (2 tiang + balok) di x -10, z -18; 4 bollard pendek
+light: Hemi(0xffe4c8,0x5a4942,.7) + Dir matahari rendah dari kanan(0xffb56b,2.4 @ 12,4,-10) + Dir pengisi dingin(0x88b6ff,.55 @ -8,8,4)
+cam r 22, el .18, ty 3.1
+ov: bar #352721 · border #e5a75b · accent #ffb76b · decor vignette
+```
+## 18. Bengkel Kereta
+Mood: bengkel rel klasik, berat, teratur. Cocok untuk lokomotif, mesin kapal, gearbox besar.
+```js
+BG 0x484e58; FOG [35, 100];
+floor: plane(60,60) toon 0x30353c + 2 rel box(40,0.08,0.14) steelD di z ±1.5, bantalan tiap 1.2
+grid: tidak ada
+stage: H (rel servis)
+props: dinding belakang dengan 6 jendela tinggi (panel emissive lembut 0xc9d8e6) di z -12, y 5; 4 kolom baja; 2 lampu kerja tripod
+light: Hemi(0x9aa8b8,0x252b32,.7) + Dir(0xcfe0ff,1.8 @ -7,9,4) + Dir(0xffc88a,.65 @ 6,5,-6)
+cam r 20.5, el .24, ty 3.0
+ov: bar #242b32 · border #a7b5bf · accent #f2b35e · decor bracket
+```
+## 19. Sawah Pagi
+Mood: segar, hijau, berkabut tipis. Cocok untuk traktor, pompa irigasi, mesin pertanian.
+```js
+BG 0xb7cfbe; FOG [30, 100];
+floor: plane(80,80) toon 0x5d8763 + 5 teras box(30,0.25,3) naik bertahap di z -8..-24
+grid: tidak ada
+stage: G (pelat lapangan)
+props: 6 rumpun padi box ramping 0x6f9a54; 2 siluet pohon palem jauh; 2 bidang kabut transparan putih opacity .08
+light: Hemi(0xe8f0dc,0x3d5141,.8) + Dir hangat dari belakang(0xffe1ad,1.9 @ -6,7,-12) + Dir pengisi(0xffffff,.55 @ 5,8,6)
+cam r 22, el .18, ty 3.1
+ov: bar #263f33 · border #b3cf9e · accent #f5c572 · decor vignette
+```
+## 20. Tambang Terbuka
+Mood: panas, berdebu, berskala besar. Cocok untuk excavator, dump truck, crusher, drill rig.
+```js
+BG 0xbf8154; FOG [35, 115];
+floor: plane(90,90) toon 0x8b6444 + jenjang batu 5 box(20,3,4) bertingkat di kiri/kanan belakang; jalan angkut strip 0x9b7855
+grid: tidak ada
+stage: G (pelat lapangan)
+props: 6 batu cone 0x684d3a; 2 bidang debu transparan; punggung bukit jauh
+light: Hemi(0xffd7b0,0x4a3223,.7) + Dir matahari kiri-atas(0xffc37c,2.3 @ -9,9,-6) + Dir pengisi(0x8fb0d0,.4 @ 8,6,5)
+cam r 22, el .24, ty 3.2
+ov: bar #3a271e · border #e9aa54 · accent #ffbd55 · decor vignette
+```
+## 21. Ruang Turbin
+Mood: teknisi, dingin, presisi. Cocok untuk turbin, pompa, genset, mesin listrik.
+```js
+BG 0x263c48; FOG [25, 85];
+floor: plane(50,50) MeshStandardMaterial(0x26343b, roughness .5, metalness .4) + GridHelper(40,40, 0x456675, 0x263b45) opacity .35
+stage: I (kisi modular)
+props: 8 pipa vertikal cylY(.35–.70, 12) 0x3a505b di x ±6, z -4..-10 + 2 cincin gold; catwalk box(12,0.12,1.8) y 6.2, z -5; 4 lampu strip putih
+light: Hemi(0x9ed5e5,0x0e1a20,.65) + Dir(0xdff6ff,1.8 @ 0,12,4) + Point(0x6bb8d0,10,20 @ 5,5,-2)
+cam r 20.5, el .24, ty 3.2
+ov: bar #172731 · border #6baec2 · accent #b0e8f2 · decor scan
+```
+## 22. Galeri Marmer
+Mood: tenang, mahal, bersih. Cocok untuk jam, mesin presisi, produk premium.
+```js
+BG 0xe2dad2; FOG [45, 140];
+floor: plane(70,70) MeshStandardMaterial(0xd9d1c7, roughness .38, metalness .02)
+grid: tidak ada
+stage: E (cakram bertingkat)
+props: 6 panel dinding batu box(3,9,0.25) 0xe7e0d8 di z -10 dengan celah; 4 kolom cylY(.35,7) 0xf0ebe4 di x ±7; 2 celah cahaya vertikal emissive
+light: Hemi(0xffffff,0xb8ada2,.85) + Dir(0xfff3e4,1.8 @ -6,10,5) + Dir(0xdfe9ff,.75 @ 8,5,-7)
+cam r 21, el .18, ty 3.1
+ov: bar #433d39 · border #c7a97d · accent #dfb67c · decor bracket
+```
+## 23. Tundra Salju
+Mood: sunyi, dingin, lapang. Cocok untuk mesin pemanas, kendaraan salju, turbin angin.
+```js
+BG 0xb4cedf; FOG [40, 130];
+floor: plane(100,100) MeshStandardMaterial(0xdce7ec, roughness .82)
+grid: tidak ada
+stage: J (podium heksagonal)
+props: 4 gunung jauh cone(10,7,4) 0xb8cedd di z -25 dengan tutup salju cone(5,3,4) 0xf0f7fc; 6 bongkahan es 0xc5d7df
+light: Hemi(0xdff3ff,0x6a8294,.8) + Dir kiri dingin(0xe6f6ff,2.0 @ -8,8,3) + Dir rim hangat samar(0xffd3b0,.4 @ 7,6,-8)
+cam r 22, el .18, ty 3.1
+ov: bar #24394b · border #91bbd8 · accent #d1ecff · decor vignette
+```
+## 24. Dermaga Lepas Pantai
+Mood: luas, sunyi, berangin. Cocok untuk mesin kapal, pompa, turbin lepas pantai.
+```js
+BG 0x18334a; FOG [35, 115];
+floor: dek plane(60,40) 0x324954 (roughness .65) + laut plane(90,50) 0x1d4e63 (roughness .2, metalness .25) di y -0.8, z -25
+grid: tidak ada
+stage: I (kisi modular)
+props: pagar dek (12 tiang ramping + 2 rel horizontal) di z 2.2; 4 bollard; mercusuar jauh cylY(.3,4) di (-14,2,-30) + bola mantel; 3 tiang lampu hangat
+light: Hemi(0x6d91a8,0x122432,.6) + Dir hangat rendah dari kanan(0xffb45e,2.2 @ 12,4,-4) + Dir dingin(0x7eabd0,.8 @ -8,6,5)
+cam r 21, el .20, ty 3.1
+ov: bar #0e2130 · border #70a9bd · accent #ffc47c · decor scan
+```
+
 ---
 
 ## Tabel pilihan cepat
@@ -268,22 +439,33 @@ ov: bar #06021a · border #ff2bd6 · accent #00e5ff · decor scan
 | 12 Tambang | coklat gelap | panggung pabrik | industrial, cel-shaded |
 | 13 Museum | abu gelap | pedestal + vitrin | cel-shaded, sepia, blueprint |
 | 14 Neon Grid | ungu magenta | turntable gelap | cyberpunk, holographic, x-ray |
+| 15 Studio Cyclorama | abu terang | cakram bertingkat (E) | 16, 20, 22, 26 |
+| 16 Pit Balap | abu gelap | lift gunting (F) | 16, 25 |
+| 17 Pelabuhan Fajar | oranye muda | pelat lapangan (G) | 16, 18, 26 |
+| 18 Bengkel Kereta | abu kebiruan | rel servis (H) | 19, 25, 26 |
+| 19 Sawah Pagi | hijau pucat | pelat lapangan (G) | 18, 19, 20 |
+| 20 Tambang Terbuka | coklat oranye | pelat lapangan (G) | 16, 26 |
+| 21 Ruang Turbin | biru hijau tua | kisi modular (I) | 25, 26 |
+| 22 Galeri Marmer | krem | cakram bertingkat (E) | 22, 26 |
+| 23 Tundra Salju | biru pucat | podium heksagonal (J) | 20, 22 |
+| 24 Dermaga Lepas Pantai | biru tua | kisi modular (I) | 16, 25 |
 
 ## Prompt siap pakai
 
 ```
-Baca SKILL.md, GAYA.md, dan PANGGUNG.md.
+Baca SKILL.md, GAYA.md, PANGGUNG.md, dan resep/09-gaya-parameter.md.
 Buat video "cara kerja <MESIN>" potret 9:16, 40 detik.
-Gaya: <nomor gaya dari GAYA.md / resep/09-gaya-parameter.md>.
-Latar & panggung: konsep <nomor> PANGGUNG.md — <nama konsep>.
-Pakai resep angka mesin di resep/<bidang>.md.
-Ringkas: bagian 1–4 PANGGUNG.md untuk latar & alas, bagian 1–3 resep/09 untuk gaya.
-Jangan ubah kinematika G: dan hook __engine.
+Gaya: <nomor 1–26 GAYA.md> — <nama gaya>.
+Latar: <nomor 1–24 PANGGUNG.md> — <nama konsep>.
+Alas: <kode A–J PANGGUNG.md> — <nama alas>.
+Pakai resep angka mesin di resep/<bidang>.md; jangan mengubah kinematika G: dan hook __engine.
 ```
 
 ## Catatan
 
-- Semua konsep di atas hanya mengubah **latar, alas, properti, cahaya, kamera**; part mesin dan `G:` tetap dari resep.
+- Katalog resmi: **26 gaya** di `GAYA.md` + `resep/09-gaya-parameter.md`, **24 latar** dan **10 alas A–J** di file ini. Nomor yang sama dipakai di `MULAI.md`; jangan membuat nomor baru.
+- Semua konsep hanya mengubah **latar, alas, properti, cahaya, kamera**; part mesin dan `G:` tetap dari resep. Untuk gaya 16, 22, 26, `toneMapping` mengikuti `09-gaya-parameter.md` (bukan `NoToneMapping`).
+- Ukuran alas A–D tetap untuk mesin 4 silinder. Alas E–J memakai `D` = sisi terpanjang tapak mesin terakit; hitung dari bounding box mesin, lalu pusatkan di bawah tapak (bukan pivot engkol).
 - Untuk mesin yang sangat besar (excavator, dump truck, combine), perbesar `stage` (meja kerja 3.8 → 6.0) dan kurangi `ty`/ perbesar `r` sekitar 15–20%.
 - Untuk mesin kecil (blender, bor, jam), `skala` 1.4–1.6 dan panggung mengecil; lantai tetap lebar supaya tidak terlihat tepinya.
 - Tambahkan `shadow` yang sama seperti `SKILL.md`; `floor.receiveShadow = true` dan `renderer.shadowMap.enabled = true`.

@@ -1,6 +1,6 @@
-# Kode + Angka 15 Gaya Visual
+# Kode + Angka 26 Gaya Visual
 
-File ini berisi **kode yang bisa dijalankan**, bukan hanya daftar nilai. Implementasi lengkap dan halamannya ada di akar proyek: [`gaya-demo.js`](../../gaya-demo.js) dan [`gaya-demo.html`](../../gaya-demo.html) — buka `gaya-demo.html` untuk melihat 15 gaya, mode banding A/B, dan tombol **Kode gaya**.
+File ini adalah **katalog parameter resmi 26 gaya visual** (nomor sama dengan `GAYA.md`). Gaya 1–15 memakai kerangka toon/Lambert/xray di bawah; gaya 16–26 menambahkan PBR/teknik khusus. Implementasi yang bisa dijalankan: [`gaya-demo.js`](../../gaya-demo.js) + [`gaya-demo.html`](../../gaya-demo.html) untuk gaya 1–15, dan [`studio.html`](../../studio.html) untuk gaya 16–26 + latar 15–24 + alas E–J.
 
 Cara pakai: salin `SKILL.md` apa adanya (kanvas 720×1280, `preserveDrawingBuffer`, loop 5 langkah, overlay, `MediaRecorder`), lalu ganti **hanya** bagian di bawah ini. Kinematika (`G:` di resep) tidak diubah.
 
@@ -31,6 +31,17 @@ function makeMaterial(style, role, grad, opts = {}) {
   const color = opts.color ?? (pal[role] ?? PALETTE_DEFAULT[role] ?? 0xcccccc);
   const tr = !!opts.transparent, op = opts.opacity ?? 1;
   switch (style.material) {
+    case 'standard': {
+      const p = (style.pbr && style.pbr[role]) || {};
+      return new THREE.MeshStandardMaterial({
+        color, metalness: p.metalness ?? style.metalness ?? 0.7,
+        roughness: p.roughness ?? style.roughness ?? 0.35,
+        transparent: tr, opacity: op,
+      });
+    }
+    case 'thermal':
+      return new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.4,
+        metalness: 0, roughness: 0.55, transparent: tr, opacity: op });
     case 'toon':
       return new THREE.MeshToonMaterial({ color, gradientMap: grad, transparent: tr, opacity: op, depthWrite: !tr });
     case 'phong':
@@ -197,7 +208,7 @@ ctx.drawImage(renderer.domElement, sx, 0, W, H);   // geser isi WebGL 4px seseka
 drawOverlay(ctx, style, t, W, H);
 ```
 
-## 2. Konfigurasi 15 gaya
+## 2. Konfigurasi gaya 1–15
 
 Salin objek yang dipilih ke `const style = { … }`, lalu pakai fungsi bagian 1.
 
@@ -358,11 +369,188 @@ Salin objek yang dipilih ke `const style = { … }`, lalu pakai fungsi bagian 1.
   overlay: { bar: '#fafafa', border: '#121212', text: '#121212', accent: '#d04030' }, decor: 'pointer' }
 ```
 
+## 2b. Konfigurasi gaya 16–26
+
+Gaya 16–26 tetap memakai fungsi bagian 1, tetapi membutuhkan material `standard` (atau `thermal` untuk 21), lingkungan PMREM, dan beberapa `fx`. Salin helper berikut sekali:
+
+```js
+// import { RoomEnvironment } from 'https://unpkg.com/three@0.160.0/examples/jsm/environments/RoomEnvironment.js';
+function applyEnv(renderer, scene, style) {
+  if (!style.env) return;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const es = new RoomEnvironment();
+  if (style.env === 'strip') {
+    for (const x of [-1.5, 1.5]) {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.03, 8),
+        new THREE.MeshBasicMaterial({ color: 0xffffff }));
+      m.position.set(x, 4, 0); es.add(m);
+    }
+  }
+  scene.environment = pmrem.fromScene(es, 0.04).texture;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+}
+function thermoColor(u) { // u 0..1 → ungu → merah → kuning
+  const c = new THREE.Color(0x250f54);
+  c.lerp(new THREE.Color(0xf54836), THREE.MathUtils.smoothstep(u, 0, 0.55));
+  c.lerp(new THREE.Color(0xffe875), THREE.MathUtils.smoothstep(u, 0.55, 1));
+  return c;
+}
+```
+
+```js
+// 16. Studio Otomotif PBR — metal mengilap, karet matte, tanpa outline
+{ id: 16, name: 'Studio Otomotif PBR', sub: 'PBR metalik + softbox studio',
+  bg: 0xb9c1ca, fog: [45, 140], material: 'standard', env: 'room',
+  pbr: { wood: { metalness: .88, roughness: .29 }, gold: { metalness: .9, roughness: .24 },
+         steel: { metalness: .9, roughness: .27 }, dark: { metalness: .02, roughness: .82 } },
+  palette: { wood: 0x9ba7b1, woodD: 0x77838f, woodDeep: 0x56616c, gold: 0xff681e, goldD: 0xd45312,
+             steel: 0xb8c2cc, steelD: 0x7e8a95, steelL: 0xdce3ea, piston: 0xd8e0e8,
+             red: 0xe45b3c, blue: 0x4a7dcc, orange: 0xff7a2a, white: 0xf3f5f7, dark: 0x252a30 },
+  outline: null, lights: [['hemi', 0xffffff, 0x9aa0aa, 1.0], ['dir', 0xffffff, 2.2, [-6, 10, 6], true],
+           ['dir', 0xdcecff, 1.4, [7, 6, -7]]],
+  grid: null, cam: { fov: 32, r: 13.2, el: 0.18, az: 0.55, ty: 2.0 },
+  overlay: { bar: '#aeb7c1', border: '#323b46', text: '#151b22', accent: '#ff6840' }, decor: 'vignette' }
+
+// 17. Potongan Ensiklopedia — casing dipotong, penampang arsir 45°
+{ id: 17, name: 'Potongan Ensiklopedia', sub: 'Potongan casing + arsir 45°',
+  bg: 0xf0e7d8, fog: [60, 160], material: 'standard', roughness: .62, metalness: .05, fx: 'cutaway',
+  palette: { wood: 0xf6eddc, woodD: 0xe2d4ba, woodDeep: 0xcbb58e, gold: 0xc43131, goldD: 0x9d2424,
+             steel: 0xcfd4d6, steelD: 0x8e9699, steelL: 0xe6ebec, piston: 0xdce2e4,
+             red: 0xc43131, blue: 0x426d9b, orange: 0xb9703f, white: 0xfffaf0, dark: 0x4b3a30 },
+  outline: { color: 0x4b3a30, thresh: 32, opacity: 0.75 },
+  lights: [['hemi', 0xffffff, 0xe6d8c2, 1.0], ['dir', 0xfff5e6, 2.0, [-5, 9, 6], true],
+           ['dir', 0xdce8ff, 0.9, [6, 5, -6]]],
+  grid: null, cam: { fov: 32, r: 13.0, el: 0.22, az: 0.52, ty: 2.0 },
+  overlay: { bar: '#f0e7d8', border: '#c43131', text: '#3f3028', accent: '#c43131' }, decor: 'bracket' }
+
+// 18. Diorama Miniatur — FOV 22°, elevasi 32°, pastel matte
+{ id: 18, name: 'Diorama Miniatur', sub: 'Model mini pastel, FOV 22°, elevasi 32°',
+  bg: 0x84c8b1, fog: [45, 120], material: 'lambert',
+  palette: { wood: 0x84c8b1, woodD: 0x6eaa96, woodDeep: 0x558577, gold: 0xffc34a, goldD: 0xd89f32,
+             steel: 0xb6c9c4, steelD: 0x8ea6a1, steelL: 0xd8e4e0, piston: 0xdde6e2,
+             red: 0xe88d73, blue: 0x6aa2d6, orange: 0xf2aa58, white: 0xf4f2e8, dark: 0x52676a },
+  outline: null, lights: [['hemi', 0xffffff, 0x9ab8ad, 1.2], ['dir', 0xfff4dc, 1.4, [-6, 12, 5], true]],
+  grid: null, cam: { fov: 22, r: 14.0, el: 0.56, az: 0.55, ty: 2.0 },
+  overlay: { bar: '#6fa993', border: '#ffc34a', text: '#17332c', accent: '#ffc34a' }, decor: null }
+
+// 19. Ukiran Tinta — arsiran silang mengikuti bayangan
+{ id: 19, name: 'Ukiran Tinta', sub: 'Arsiran silang tinta di kertas tua',
+  bg: 0xe8d8b6, fog: [60, 170], material: 'toon', toonSteps: 2, fx: 'hatch',
+  palette: { wood: 0xd8c6a2, woodD: 0xc2ae86, woodDeep: 0xa58f68, gold: 0x917c55, goldD: 0x6b5b3e,
+             steel: 0xb8a682, steelD: 0x7c6b4f, steelL: 0xdacaa8, piston: 0xe0d1ae,
+             red: 0x8e4a36, blue: 0x5b6670, orange: 0x9b6b40, white: 0xf3e9ce, dark: 0x5b4b35 },
+  outline: { color: 0x30241f, thresh: 24, opacity: 0.9 },
+  lights: [['hemi', 0xfff4dc, 0xd2bf9d, 1.0], ['dir', 0xfff0d2, 1.6, [-4, 9, 6], true]],
+  grid: null, cam: { ortho: true, frustum: 3.2, el: 0.25, az: 0.6, ty: 2.0 },
+  overlay: { bar: '#e8d8b6', border: '#30241f', text: '#30241f', accent: '#7c3f27' }, decor: 'noise' }
+
+// 20. Kertas Berlapis — extrusi tipis, tepi putih, bayangan kontak
+{ id: 20, name: 'Kertas Berlapis', sub: 'Lapisan kertas tipis, tepi putih, kamera frontal',
+  bg: 0xf8ebcf, fog: [70, 180], material: 'lambert', fx: 'paper',
+  palette: { wood: 0xf8ebcf, woodD: 0xe4d2b0, woodDeep: 0xc7ae86, gold: 0x23699c, goldD: 0x184d75,
+             steel: 0xb8c9d6, steelD: 0x7c98ac, steelL: 0xdeebf2, piston: 0xe6eff5,
+             red: 0xb85a4e, blue: 0x23699c, orange: 0xc98a43, white: 0xffffff, dark: 0x3b4d5b },
+  outline: { color: 0x6b8ba1, thresh: 30, opacity: 0.55 },
+  lights: [['hemi', 0xffffff, 0xe9dcc4, 1.1], ['dir', 0xfff7e8, 1.6, [-5, 8, 7], true]],
+  grid: null, cam: { fov: 34, r: 13.2, el: 0.12, az: 0.48, ty: 2.0 },
+  overlay: { bar: '#f8ebcf', border: '#23699c', text: '#17354a', accent: '#23699c' }, decor: 'bracket' }
+
+// 21. Termografi Ilustratif — warna dummy berdasarkan fase, wajib label SIMULASI
+{ id: 21, name: 'Termografi Ilustratif', sub: 'Peta fase kerja (SIMULASI), bukan suhu sensor',
+  bg: 0x250f54, fog: [30, 100], material: 'thermal', fx: 'thermo', legend: 'SIMULASI',
+  palette: { wood: 0x5a1e70, woodD: 0x442060, woodDeep: 0x32194c, gold: 0xffb838, goldD: 0xe87838,
+             steel: 0x8b3a89, steelD: 0x57236b, steelL: 0xc85765, piston: 0xd65a4e,
+             red: 0xf54836, blue: 0x5a2a8a, orange: 0xffa744, white: 0xffe875, dark: 0x250f54 },
+  outline: { color: 0xffd375, thresh: 35, opacity: 0.22, additive: true },
+  lights: [['hemi', 0x8a5bb8, 0x180a2e, 0.8], ['point', 0xff7a4a, 8, 16, [0, 3, 2]]],
+  grid: null, cam: { fov: 34, r: 12.8, el: 0.22, az: 0.55, ty: 2.2 },
+  overlay: { bar: '#1e0b45', border: '#f54836', text: '#fff0c8', accent: '#ffe875' }, decor: 'scan' }
+
+// 22. Krom Monokrom — krom .96/.17, satu aksen aktif
+{ id: 22, name: 'Krom Monokrom', sub: 'Krom perak/grafit + aksen aktif oranye',
+  bg: 0x24262a, fog: [40, 110], material: 'standard', metalness: .96, roughness: .17, env: 'strip',
+  palette: { wood: 0xdee3e9, woodD: 0x969ba2, woodDeep: 0x5b6066, gold: 0xf8a620, goldD: 0xc27b10,
+             steel: 0xdfe6ed, steelD: 0x8b939d, steelL: 0xffffff, piston: 0xe9eef2,
+             red: 0xa34a3b, blue: 0x566b85, orange: 0xf8a620, white: 0xf4f6f9, dark: 0x30343a },
+  outline: null, lights: [['hemi', 0xffffff, 0x3b4047, 0.9], ['dir', 0xffffff, 2.2, [6, 9, 5], true],
+           ['dir', 0xd6e6ff, 1.2, [-6, 6, -6]]],
+  grid: null, cam: { fov: 32, r: 12.6, el: 0.20, az: 0.55, ty: 2.0 },
+  overlay: { bar: '#181b1f', border: '#8b939d', text: '#f2f5f8', accent: '#f8a620' }, decor: 'vignette' }
+
+// 23. Stop Motion Bengkel — pose 12 fps saat merakit, matte
+{ id: 23, name: 'Stop Motion Bengkel', sub: 'Perakitan 12 fps (pose di kuantisasi), matte',
+  bg: 0x30261d, fog: [30, 90], material: 'lambert', fx: 'stopmotion',
+  palette: { wood: 0xd99a43, woodD: 0xa77632, woodDeep: 0x745022, gold: 0xd6a24e, goldD: 0xa77d35,
+             steel: 0x82909a, steelD: 0x465662, steelL: 0xb7bfc4, piston: 0xc2c8c9,
+             red: 0xae4f38, blue: 0x344657, orange: 0xbd7d3b, white: 0xebe4d3, dark: 0x27343e },
+  outline: { color: 0x171e24, thresh: 34, opacity: 0.9 },
+  lights: [['hemi', 0xffe3bf, 0x302318, 0.85], ['dir', 0xffc78a, 1.8, [5, 9, 5], true],
+           ['point', 0xffa74d, 7, 14, [-3, 3, 2]]],
+  grid: null, cam: { fov: 36, r: 13.0, el: 0.24, az: 0.58, ty: 2.0 },
+  overlay: { bar: '#241b14', border: '#d99a43', text: '#f5e8cf', accent: '#d99a43' }, decor: 'vignette' }
+
+// 24. Komik Halftone — toon 2 tingkat + raster titik di bayangan
+{ id: 24, name: 'Komik Halftone', sub: 'Toon 2 tingkat + raster titik bayangan',
+  bg: 0xe8ddc4, fog: [60, 150], material: 'toon', toonSteps: 2, fx: 'halftone',
+  palette: { wood: 0xe5d9be, woodD: 0xc5b596, woodDeep: 0x97866a, gold: 0xe74a42, goldD: 0xb6332e,
+             steel: 0xaebbc9, steelD: 0x66748a, steelL: 0xd7dee5, piston: 0xe2e7eb,
+             red: 0xe74a42, blue: 0x202346, orange: 0xe59c45, white: 0xf7f1e3, dark: 0x202346 },
+  outline: { color: 0x15151c, thresh: 26, opacity: 1, thick: 2 },
+  lights: [['hemi', 0xfff6e4, 0x8f8da0, 1.1], ['dir', 0xffffff, 1.7, [6, 10, 6], true]],
+  grid: null, cam: { fov: 34, r: 12.8, el: 0.22, az: 0.58, ty: 2.0 },
+  overlay: { bar: '#f7f1e3', border: '#202346', text: '#202346', accent: '#e74a42' }, decor: 'dither' }
+
+// 25. Jalur Tenaga — casing redup, tahap tenaga menyala berurutan
+{ id: 25, name: 'Jalur Tenaga', sub: 'Pulsa emissive per tahap: penggerak → transmisi → keluaran',
+  bg: 0x0e161c, fog: [30, 90], material: 'toon', toonSteps: 3, fx: 'powerpath',
+  palette: { wood: 0x394553, woodD: 0x293540, woodDeep: 0x1e2832, gold: 0xffaa25, goldD: 0xc77d16,
+             steel: 0x4a5c6b, steelD: 0x344552, steelL: 0x6f8392, piston: 0x8293a0,
+             red: 0xa65235, blue: 0x28d8c3, orange: 0xffaa25, white: 0xc9d5dd, dark: 0x1c252e },
+  outline: { color: 0x0b1117, thresh: 35, opacity: 0.9 },
+  lights: [['hemi', 0x4d6e82, 0x0a1117, 0.7], ['dir', 0x9fc8e0, 1.2, [5, 9, 6], true],
+           ['point', 0x28d8c3, 6, 16, [-2, 2, 3]]],
+  grid: { a: 0x2b6570, b: 0x132d38, op: 0.35 }, cam: { fov: 35, r: 13.0, el: 0.22, az: 0.55, ty: 2.0 },
+  overlay: { bar: '#0b1218', border: '#2a8994', text: '#dff7fb', accent: '#ffaa25' }, decor: 'scan' }
+
+// 26. Dokumenter Mekanik Realistis — PBR bengkel, ACES, cahaya jendela lebar
+{ id: 26, name: 'Dokumenter Mekanik Realistis', sub: 'PBR bengkel + ACES + kamera dokumenter',
+  bg: 0x525c64, fog: [30, 95], material: 'standard', env: 'room', fx: 'doc',
+  pbr: { wood: { metalness: .86, roughness: .68 }, steel: { metalness: .95, roughness: .29 },
+         gold: { metalness: .03, roughness: .44 }, dark: { metalness: 0, roughness: .84 },
+         piston: { metalness: .95, roughness: .29 }, white: { metalness: .70, roughness: .38 } },
+  palette: { wood: 0x595e61, woodD: 0x454b4e, woodDeep: 0x33393c, gold: 0xd99121, goldD: 0xa86d15,
+             steel: 0xb5b8bb, steelD: 0x848a90, steelL: 0xd5d9dc, piston: 0xcbd0d2,
+             red: 0xa94335, blue: 0x365b84, orange: 0xc87525, white: 0xe7ebec, dark: 0x252629 },
+  outline: null, lights: [['hemi', 0xd7e2ea, 0x3b4145, 0.7], ['dir', 0xfff2dc, 2.4, [-7, 8, 5], true],
+           ['dir', 0xbfd8ee, 0.8, [7, 6, -6]]],
+  grid: null, cam: { fov: 32, r: 12.2, el: 0.20, az: 0.50, ty: 2.0 },
+  overlay: { bar: '#20272c', border: '#d99121', text: '#f0f2f3', accent: '#ffb14d' }, decor: 'vignette' }
+```
+
+### Aturan `fx` gaya 16–26
+
+| Gaya | `fx` | Implementasi singkat |
+|---|---|---|
+| 16 | — | `applyEnv('room')`; PBR per-role; tanpa outline; `toneMapping ACES` |
+| 17 | `cutaway` | `renderer.localClippingEnabled = true`; `clippingPlanes` hanya pada casing; bidang potong berarsir 45° |
+| 18 | — | FOV 22°, `el .56` (32°), bayangan lembut; properti jauh dibuat redup/berkabut |
+| 19 | `hatch` | Tekstur arsiran silang 45°/−45° terikat UV; rapat di bayangan; cahaya datar |
+| 20 | `paper` | Bentuk extruded tipis; tepi putih; bayangan kontak di bawah tiap lapisan |
+| 21 | `thermo` | Warna per phase kerja via `thermoColor(phase)`; tulis legenda `SIMULASI`; tanpa angka derajat |
+| 22 | — | `applyEnv('strip')`; krom `.96/.17`; hanya part aktif diberi warna aksen |
+| 23 | `stopmotion` | Saat merakit: `poseT = Math.floor(t * 12) / 12`; saat bekerja: waktu kontinu; material matte |
+| 24 | `halftone` | Toon 2 tingkat; raster titik 5 px hanya di bayangan; teks/label digambar sesudah efek |
+| 25 | `powerpath` | Emissive per tahap ±0.8 dtk: penggerak → transmisi → keluaran; casing redup |
+| 26 | `doc` | PBR bengkel + ACES + `applyEnv('room')`; bevel 0.5%; oil tipis di sambungan; tanpa outline; kamera mendorong pelan ke sambungan aktif |
+
 ## 3. Yang perlu diterapkan di luar objek (ringkas)
 
 | Bagian | Nilai |
 |---|---|
-| Renderer | `antialias: style.antialias !== false`; `toneMapping = NoToneMapping`; `preserveDrawingBuffer: true` |
+| Renderer | `antialias: style.antialias !== false`; `preserveDrawingBuffer: true`; `toneMapping = NoToneMapping` untuk gaya 1–15, `ACESFilmicToneMapping` (exposure 1) untuk gaya 16, 22, 26 |
+| Lingkungan PBR | gaya 16 & 26: `applyEnv('room')`; gaya 22: `applyEnv('strip')`; gaya lain tidak memakai PMREM |
 | Shadow | `shadows: 'soft'` → `PCFSoftShadowMap`; `'hard'` → `BasicShadowMap`; tidak ada → mati |
 | Grid | `GridHelper(26, 26, grid.a, grid.b)`, `transparent`, `opacity: grid.op`, `y = -0.38` |
 | Dial | `CylinderGeometry(3.1, 3.1, 0.04, 64)` warna `dial`, `y = -0.4` |
@@ -393,3 +581,14 @@ Semua gaya tetap memakai **kanvas 720×1280, `preserveDrawingBuffer: true`, loop
 | 13 anime | biru langit | Toon 3 + outline tebal | konten sosial |
 | 14 industrial | abu gelap | Toon 3 + noise | tambang/berat |
 | 15 whiteboard | putih | hidden + garis hitam | edukasi anak |
+| 16 studio otomotif PBR | abu studio | Standard PBR + env | produk/premium |
+| 17 potongan ensiklopedia | gading | Standard + clipping | buku teknik |
+| 18 diorama miniatur | mint | Lambert pastel | maket/miniatur |
+| 19 ukiran tinta | kertas tua | Toon 2 + hatch | klasik/editorial |
+| 20 kertas berlapis | krem | Lambert + extrude tipis | ilustrasi ramah |
+| 21 termografi ilustratif | ungu gelap | Standard thermal/emissive | edukasi fase (SIMULASI) |
+| 22 krom monokrom | grafit | Standard krom + strip env | detail presisi |
+| 23 stop motion bengkel | cokelat gelap | Lambert matte + 12 fps | bengkel/ nostalgia |
+| 24 komik halftone | kertas hangat | Toon 2 + halftone | konten sosial |
+| 25 jalur tenaga | biru gelap | Toon 3 + emissive path | edukasi alur tenaga |
+| 26 dokumenter mekanik | bengkel | Standard PBR + ACES | realistis/dokumenter |

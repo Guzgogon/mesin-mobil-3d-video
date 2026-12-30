@@ -17,46 +17,9 @@ TOPIK: cara kerja <NAMA MESIN>
 BIDANG: <01-tambang / 02-pertanian / 03-perkakas / 04-manufaktur / 05-perkebunan /
          06-rumahtangga / 07-medis / 08-lingkungan>
 NOMOR ENTRI: <mis. T-01; kosongkan = muse pilih yang paling dekat>
-GAYA: <1–26; kosongkan = 1 Cel-Shaded>
-26 Dokumenter Mekanik Realistis — tampilkan mesin seperti direkam langsung di bengkel, bukan produk baru yang dipoles (16). Jika GAYA=26, gunakan Three.js MeshStandardMaterial dengan pasangan metalness/roughness: besi cor #595E61 .86/.68, baja bubut #B5B8BB .95/.29, cat industri #D99121 .03/.44, karet #252629 0/.84. Tambahkan guratan konsentris pada muka bubut, tekstur halus pada coran, lapisan oli tipis hanya di sambungan bergerak. Kunci tekstur ke UV, bevel tepi 0.5% dari sisi terpendek. Gunakan refleksi lingkungan PMREM, cahaya lebar dari samping seperti jendela bengkel, pengisi 1/3 kekuatan utama, bayangan kontak lembut, ACESFilmicToneMapping exposure 1 dan keluaran sRGB. Kamera perspektif FOV vertikal 32°, dorong perlahan ke sambungan aktif saat terkunci lalu kembali ke tampilan utuh. Jaga kedua permukaan yang bertemu tetap tajam; tanpa outline, neon atau goyangan. Pertahankan label bebas tumpang tindih dan subtitle di bawah. Cek baut, karet dan coran terlihat berbeda tanpa sorotan putih berlebih. Contoh: gearbox, LATAR 18, ALAS H.
-LATAR: <1–24; kosongkan = 1 Studio Ungu>
-ALAS: <A–J; kosongkan = rekomendasi latar>
-
-Katalog tambahan di bawah ini berlaku di semua tahap, mengungguli batas lama 15/14/D. Untuk ID tambahan gunakan resep berikut, bukan indeks array demo. Buat material, latar dan alas terpisah; jangan gandakan lantai atau mengubah gerak mesin.
-
-GAYA tambahan — warna utama/aksen, teknik render:
-16 Studio Otomotif PBR — baja #9BA7B1/oranye #FF681E. MeshStandardMaterial metalness .88 roughness .29; karet .02/.82. Gunakan environment studio PMREM, dua softbox dan tepi bevel. Tanpa outline.
-17 Potongan Ensiklopedia — gading #F6EDDC/merah #C43131. Potong casing saja dengan clipping plane; tutup penampang dengan mesh berarsir 45°. Bagian bergerak tetap utuh.
-18 Diorama Miniatur — mint #84C8B1/kuning #FFC34A. Kamera perspektif 22°, elevasi 32°, bayangan lembut. Kaburkan hanya properti jauh.
-19 Ukiran Tinta — kertas #E8D8B6/tinta #30241F. Arsiran silang terikat UV, jarak 6 px pada skala akhir; tambah lapis kedua di bayangan.
-20 Kertas Berlapis — krem #F8EBCF/biru #23699C. Siluet ekstrusi tipis, tepi putih dan bayangan kontak; kamera hampir frontal, pertahankan kedalaman sambungan.
-21 Termografi Ilustratif — ungu #250F54 → merah #F54836 → kuning #FFE875. Shader berdasarkan fase kerja, bukan suhu terukur; beri legenda 'simulasi' tanpa angka sensor.
-22 Krom Monokrom — grafit #24262A/perak #DEE3E9. PBR .96/.17, environment strip putih memanjang; komponen aktif saja berwarna #F8A620.
-23 Stop Motion Bengkel — oker #D99A43/biru #344657. Material matte bertekstur halus. Sampel pose rakit pada floor(t*12)/12; saat mesin bekerja kembali ke waktu kontinu.
-24 Komik Halftone — nila #202346/merah #E74A42. Dua tingkat toon, raster titik 5 px hanya di bayangan; teks digambar sesudah efek.
-25 Jalur Tenaga — casing #394553, penggerak #FFAA25, keluaran #28D8C3. Sorot poros → transmisi → aktuator sesuai hubungan fisik. Pulsa emissive 0.8 detik per tahap, bukan seluruh mesin sekaligus.
-
-LATAR tambahan — warna jauh, properti, arah cahaya, alas bawaan:
-15 Studio Cyclorama #B9C1CA — lantai melengkung tanpa garis horizon, softbox kiri atas + rim kanan; E.
-16 Pit Balap #22262E — pintu garasi, garis petak merah, lampu strip atas; F.
-17 Pelabuhan Fajar #E5B18F — kontainer bertingkat dan siluet crane, matahari rendah kanan; G.
-18 Bengkel Kereta #484E58 — jendela tinggi, rel sejajar, cahaya miring kiri; H.
-19 Sawah Pagi #B7CFBE — teras hijau dan kabut di horizon, cahaya hangat belakang; G.
-20 Tambang Terbuka #BF8154 — jenjang batu berlapis, jalan angkut jauh, matahari kiri atas; G.
-21 Ruang Turbin #263C48 — pipa vertikal dan titian jauh, lampu putih atas; I.
-22 Galeri Marmer #E2DAD2 — panel batu dan celah cahaya vertikal, pantulan lembut kanan; E.
-23 Tundra Salju #B4CEDF — punggung gunung, salju hanya di belakang, rim dingin kiri; J.
-24 Dermaga Lepas Pantai #18334A — pagar rendah, laut dan lampu suar jauh, rim jingga kanan; I.
-
-ALAS tambahan — Y atas = titik kontak terbawah mesin terakit. D = maks(lebar, kedalaman) jejak mesin; ukuran berikut dikalikan D. Pusatkan di bawah jejak, bukan pivot engkol. Ganti alas bawaan bila ALAS diisi.
-E Cakram bertingkat — dua silinder radius .82/.76 tinggi .08/.04, lis metal tipis.
-F Lift gunting — dek 1.4×.06×1.2, dua pasang lengan X di bawah tinggi .28, kaki hitam.
-G Pelat lapangan — beton 1.55×.09×1.35 dengan empat sudut baja dan garis pengaman kuning.
-H Rel servis — dua balok baja 1.5×.09×.12 pada z=±.32, enam bantalan melintang, pelat dudukan rata di atas.
-I Kisi modular — rangka 1.45×.12×1.3 dengan 16 bilah sejajar, dua strip solid di titik beban.
-J Podium heksagonal — silinder enam sisi radius 1 tinggi .14, sabuk cahaya tipis pada sisi, permukaan matte.
-
-Cek: muat seluruh tapak (termasuk sudut), perbesar alas bila perlu. Saat instalasi kendaraan, transisikan ke tanah sebelum kendaraan bergerak. Kurangi kontras properti jauh, jangan kaburkan label. Laporkan ketiga ID. Contoh: excavator T-01 → GAYA 16, LATAR 20, ALAS G; gearbox → 25, 18, H.
+GAYA: <1–26; kosongkan = 1 Cel-Shaded. Katalog resmi: GAYA.md + resep/09-gaya-parameter.md>
+LATAR: <1–24; kosongkan = 1 Studio Ungu. Katalog resmi: PANGGUNG.md>
+ALAS: <A–J; kosongkan = rekomendasi latar di PANGGUNG.md>
 DURASI: <40 atau 56; kosongkan = 40>
 VERSI BERSIH: <ya / tidak; kosongkan = ya>
 
@@ -73,12 +36,14 @@ Tahap 0 — Baca (wajib, jangan menebak):
    - https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill-kerja/PELAJARAN.md
 2. Kalau ada file yang gagal diambil (tidak ada internet), lanjutkan dengan file yang ada
    dan sebut di laporan file mana yang belum terbaca. Jangan mengarang isinya.
-3. Tulis 5 baris "Peta Repo": entri mesin yang dipakai, angka kunci, gaya, latar, cara cek.
+3. Tulis 5 baris "Peta Repo": entri mesin yang dipakai, angka kunci, gaya, latar, alas, cara cek.
 
 Tahap 1 — Pilih parameter:
 - Kalau NOMOR ENTRI kosong: pilih entri yang namanya paling dekat dengan TOPIK; kalau
   tidak ada yang cocok, pakai siluet & fungsi mesin yang benar dengan palet SKILL.md.
-- Kalau GAYA/LATAR kosong: pakai nilai bawaan di bagian 3.
+- Kalau GAYA/LATAR/ALAS kosong: pakai nilai bawaan di bagian 3.
+- Nomor GAYA dan LATAR wajib dari katalog resmi (GAYA.md 1–26, PANGGUNG.md 1–24,
+  ALAS A–J); jangan membuat nomor atau nama sendiri.
 - Jangan mengubah keluarga mesin (4-tak / 2-tak / listrik / dst.) kalau musuhnya sudah jelas.
 
 Tahap 2 — Rencana (tulis 1–5 baris, lalu langsung kerjakan):
@@ -88,13 +53,16 @@ Tahap 2 — Rencana (tulis 1–5 baris, lalu langsung kerjakan):
 
 Tahap 3 — Tulis kode sesuai resep:
 - Kanvas 720x1280, satu kanvas: renderer -> ctx.drawImage -> overlay; preserveDrawingBuffer true.
-- Material toon 4 tingkat + outline EdgesGeometry; NoToneMapping; tanpa PMREM/RoomEnvironment.
+- Material & render mengikuti nomor GAYA (resep/09-gaya-parameter.md): gaya 1–15 memakai
+  toon/Lambert/xray + NoToneMapping; gaya 16, 22, 26 memakai MeshStandardMaterial + ACES +
+  PMREM; gaya 21 thermal. Jangan mencampur resep antar-gaya.
 - Part mesin semua dari resep/<BIDANG>.md; minimal 36 langkah perakitan
   (resep/10-part-tambahan.md); tiap part punya posisi @(x,y,z), ukuran, warna, gerakan G:.
 - Kotak label komponen acak (kiri/kanan/atas/bawah), TIDAK menutupi part yang sedang
   dipasang; subtitle di bawah; judul mengecil setelah 3.4 dtk.
 - Gaya sesuai nomor GAYA: salin nilai dari resep/09-gaya-parameter.md, jangan mengarang.
-- Latar sesuai nomor LATAR dari PANGGUNG.md; fog, grid, floor, cahaya, kamera, properti.
+- Latar sesuai nomor LATAR dan alas sesuai kode ALAS dari PANGGUNG.md; fog, grid, floor,
+  cahaya, kamera, properti.
 - Subtitle + label + judul digambar ke kanvas yang sama supaya ikut terekam.
 - VERSI BERSIH ya: sembunyikan #controls saat merekam; captureStream hanya dari #view.
 - Tambahkan hook window.__engine(t) yang merakit dari t = 0 dan mengembalikan posisi part.
@@ -133,6 +101,7 @@ Selain itu: putuskan sendiri, pilih yang paling dekat, dan sebut pilihanmu di la
 | NOMOR ENTRI | entri yang namanya paling dekat dengan TOPIK | jangan mengarang ukuran |
 | GAYA | 1 Cel-Shaded | ada contoh kode lengkap |
 | LATAR | 1 Studio Ungu | palet default proyek |
+| ALAS | rekomendasi latar (PANGGUNG.md) | selalu cocok dengan konsep |
 | DURASI | 40 detik | timeline standar |
 | VERSI BERSIH | ya | hasil siap diunggah |
 | Langkah perakitan | 36 (dari 18–32 standar; `resep/10-part-tambahan.md`) | aturan proyek terbaru |
@@ -142,7 +111,7 @@ Selain itu: putuskan sendiri, pilih yang paling dekat, dan sebut pilihanmu di la
 
 0. Ambil 9 file di atas -> tulis "Peta Repo".
 
-1. Pilih entri + gaya + latar (nilai bawaan kalau kosong).
+1. Pilih entri + gaya (1–26) + latar (1–24) + alas (A–J) (nilai bawaan kalau kosong).
 
 2. Tulis rencana 1–5 baris -> langsung tulis kode.
 
@@ -164,7 +133,8 @@ Selain itu: putuskan sendiri, pilih yang paling dekat, dan sebut pilihanmu di la
 
 ## 6. Catatan jujur
 - Prompt ini mengatur **urutan kerja**; hasil bentuk tetap tergantung kemampuan muse dan
-  angka di resep. Belum semua 200+ mesin/15 gaya diuji render satu per satu.
+  angka di resep. Belum semua 200+ mesin / 26 gaya / 24 latar / 10 alas diuji render
+  satu per satu.
 - `main.js` / `excavator.js` adalah contoh jadi (tidak wajib dibaca); tambahkan ke prompt
   bila Anda ingin hasil yang paling meniru proyek ini.
 - Muse yang tidak punya akses internet harus diberi isi file secara tempel; tanpa itu tahap 0
