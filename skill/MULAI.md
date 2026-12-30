@@ -17,8 +17,45 @@ TOPIK: cara kerja <NAMA MESIN>
 BIDANG: <01-tambang / 02-pertanian / 03-perkakas / 04-manufaktur / 05-perkebunan /
          06-rumahtangga / 07-medis / 08-lingkungan>
 NOMOR ENTRI: <mis. T-01; kosongkan = muse pilih yang paling dekat>
-GAYA: <nomor 1–15; kosongkan = 1 Cel-Shaded>
-LATAR: <nomor 1–14; kosongkan = 1 Studio Ungu>
+GAYA: <1–25; kosongkan = 1 Cel-Shaded>
+LATAR: <1–24; kosongkan = 1 Studio Ungu>
+ALAS: <A–J; kosongkan = rekomendasi latar>
+
+Katalog tambahan di bawah ini berlaku di semua tahap, mengungguli batas lama 15/14/D. Untuk ID tambahan gunakan resep berikut, bukan indeks array demo. Buat material, latar dan alas terpisah; jangan gandakan lantai atau mengubah gerak mesin.
+
+GAYA tambahan — warna utama/aksen, teknik render:
+16 Studio Otomotif PBR — baja #9BA7B1/oranye #FF681E. MeshStandardMaterial metalness .88 roughness .29; karet .02/.82. Gunakan environment studio PMREM, dua softbox dan tepi bevel. Tanpa outline.
+17 Potongan Ensiklopedia — gading #F6EDDC/merah #C43131. Potong casing saja dengan clipping plane; tutup penampang dengan mesh berarsir 45°. Bagian bergerak tetap utuh.
+18 Diorama Miniatur — mint #84C8B1/kuning #FFC34A. Kamera perspektif 22°, elevasi 32°, bayangan lembut. Kaburkan hanya properti jauh.
+19 Ukiran Tinta — kertas #E8D8B6/tinta #30241F. Arsiran silang terikat UV, jarak 6 px pada skala akhir; tambah lapis kedua di bayangan.
+20 Kertas Berlapis — krem #F8EBCF/biru #23699C. Siluet ekstrusi tipis, tepi putih dan bayangan kontak; kamera hampir frontal, pertahankan kedalaman sambungan.
+21 Termografi Ilustratif — ungu #250F54 → merah #F54836 → kuning #FFE875. Shader berdasarkan fase kerja, bukan suhu terukur; beri legenda 'simulasi' tanpa angka sensor.
+22 Krom Monokrom — grafit #24262A/perak #DEE3E9. PBR .96/.17, environment strip putih memanjang; komponen aktif saja berwarna #F8A620.
+23 Stop Motion Bengkel — oker #D99A43/biru #344657. Material matte bertekstur halus. Sampel pose rakit pada floor(t*12)/12; saat mesin bekerja kembali ke waktu kontinu.
+24 Komik Halftone — nila #202346/merah #E74A42. Dua tingkat toon, raster titik 5 px hanya di bayangan; teks digambar sesudah efek.
+25 Jalur Tenaga — casing #394553, penggerak #FFAA25, keluaran #28D8C3. Sorot poros → transmisi → aktuator sesuai hubungan fisik. Pulsa emissive 0.8 detik per tahap, bukan seluruh mesin sekaligus.
+
+LATAR tambahan — warna jauh, properti, arah cahaya, alas bawaan:
+15 Studio Cyclorama #B9C1CA — lantai melengkung tanpa garis horizon, softbox kiri atas + rim kanan; E.
+16 Pit Balap #22262E — pintu garasi, garis petak merah, lampu strip atas; F.
+17 Pelabuhan Fajar #E5B18F — kontainer bertingkat dan siluet crane, matahari rendah kanan; G.
+18 Bengkel Kereta #484E58 — jendela tinggi, rel sejajar, cahaya miring kiri; H.
+19 Sawah Pagi #B7CFBE — teras hijau dan kabut di horizon, cahaya hangat belakang; G.
+20 Tambang Terbuka #BF8154 — jenjang batu berlapis, jalan angkut jauh, matahari kiri atas; G.
+21 Ruang Turbin #263C48 — pipa vertikal dan titian jauh, lampu putih atas; I.
+22 Galeri Marmer #E2DAD2 — panel batu dan celah cahaya vertikal, pantulan lembut kanan; E.
+23 Tundra Salju #B4CEDF — punggung gunung, salju hanya di belakang, rim dingin kiri; J.
+24 Dermaga Lepas Pantai #18334A — pagar rendah, laut dan lampu suar jauh, rim jingga kanan; I.
+
+ALAS tambahan — Y atas = titik kontak terbawah mesin terakit. D = maks(lebar, kedalaman) jejak mesin; ukuran berikut dikalikan D. Pusatkan di bawah jejak, bukan pivot engkol. Ganti alas bawaan bila ALAS diisi.
+E Cakram bertingkat — dua silinder radius .82/.76 tinggi .08/.04, lis metal tipis.
+F Lift gunting — dek 1.4×.06×1.2, dua pasang lengan X di bawah tinggi .28, kaki hitam.
+G Pelat lapangan — beton 1.55×.09×1.35 dengan empat sudut baja dan garis pengaman kuning.
+H Rel servis — dua balok baja 1.5×.09×.12 pada z=±.32, enam bantalan melintang, pelat dudukan rata di atas.
+I Kisi modular — rangka 1.45×.12×1.3 dengan 16 bilah sejajar, dua strip solid di titik beban.
+J Podium heksagonal — silinder enam sisi radius 1 tinggi .14, sabuk cahaya tipis pada sisi, permukaan matte.
+
+Cek: muat seluruh tapak (termasuk sudut), perbesar alas bila perlu. Saat instalasi kendaraan, transisikan ke tanah sebelum kendaraan bergerak. Kurangi kontras properti jauh, jangan kaburkan label. Laporkan ketiga ID. Contoh: excavator T-01 → GAYA 16, LATAR 20, ALAS G; gearbox → 25, 18, H.
 DURASI: <40 atau 56; kosongkan = 40>
 VERSI BERSIH: <ya / tidak; kosongkan = ya>
 
