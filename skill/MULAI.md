@@ -32,6 +32,7 @@ Tahap 0 — Baca (wajib, jangan menebak):
    - https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/resep/09-gaya-parameter.md
    - https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/PANGGUNG.md
    - https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/resep/10-part-tambahan.md
+   - https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill/anti-slop/MASTER.md
    - https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill-kerja/SKILL.md
    - https://raw.githubusercontent.com/Guzgogon/mesin-mobil-3d-video/main/skill-kerja/PELAJARAN.md
 2. Kalau ada file yang gagal diambil (tidak ada internet), lanjutkan dengan file yang ada
@@ -76,6 +77,7 @@ Tahap 4 — Verifikasi sendiri:
 - Baca `skill-kerja/PELAJARAN.md`; jangan ulangi kesalahan tercatat. Jika protokol 2c bertentangan dengan implementasi yang dipilih, jelaskan perbedaan dan gunakan implementasi yang benar secara visual/fungsional.
 
 Tahap 5 — Perbaikan (maks 3 putaran):
+- Sebelum menyatakan selesai, jalankan checklist dan rubrik di `skill/anti-slop/MASTER.md`. Hard fail wajib diperbaiki lebih dulu; sebut skor dan buktinya, bukan penilaian tanpa dasar.
 - Kalau ada part melayang, menumpuk, atau subtitle menutupi part: perbaiki sendiri
   (posisi, register/base+off, skala, posisi label) lalu cek ulang.
 - Kalau 3 putaran masih gagal: laporkan bagian mana yang gagal dan angkanya.
@@ -110,7 +112,7 @@ Selain itu: putuskan sendiri, pilih yang paling dekat, dan sebut pilihanmu di la
 
 ## 4. Yang muse lakukan sendiri (ringkasan bila Anda ingin memeriksa)
 
-0. Ambil 9 file di atas -> tulis "Peta Repo".
+0. Ambil 10 file di atas -> tulis "Peta Repo".
 
 1. Pilih entri + gaya (1–26) + latar (1–24) + alas (A–J) (nilai bawaan kalau kosong).
 

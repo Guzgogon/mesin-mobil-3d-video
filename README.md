@@ -25,6 +25,7 @@ Video animasi 3D prosedural **"BUILD A CAR ENGINE FROM SCRATCH"** — 40 detik, 
 | `skill/INSTALASI.md` | Konsep babak ke-4: bodi mesin besar muncul, mesin masuk ke bay, lalu bodi bekerja (timeline 56 dtk, `engineRoot`/`bodyRoot`, skala, angka bay 16 mesin, kamera, overlay, cek). |
 | `skill/PROMPT-MUSE.md` | Kumpulan prompt siap pakai untuk muse: dasar, per gaya, per latar, instalasi, per bidang, versi bersih (tanpa tombol). |
 | `skill/resep/` | **Angka konkret untuk semua mesin**: `00-KERANGKA.md` (notasi & konvensi) + `01-tambang.md` … `08-lingkungan.md` (part, posisi, gerakan, langkah, cek) + `09-gaya-parameter.md` (kode 26 gaya visual) + `10-part-tambahan.md` (aturan perakitan padat + part pengisi). |
+| `skill/anti-slop/MASTER.md` | **Standar anti-AI slop**: hard fail, akurasi mekanis, material, kamera, verifikasi, dan rubrik 100 |
 | `skill/CARA-MENYALIN.md` | Cara menyalin skill ke AI Anda (Claude, ChatGPT, Gemini, dll.) |
 | `skill/MULAI.md` | **Mode otomatis**: satu prompt, muse menjalankan semua tahap (baca → kerjakan → cek → lapor) sendiri |
 | `skill-kerja/SKILL.md` | Skill cara kerja AI: baca repo tuntas, kerjakan sampai selesai, verifikasi, belajar mandiri |
